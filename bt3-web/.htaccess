@@ -1,0 +1,18 @@
+# Chặn truy cập trực tiếp qua web vào mã nguồn, CSDL, tài liệu và file hóa đơn.
+# Chỉ thư mục public/ được phép phục vụ. (Cần AllowOverride All, XAMPP mặc định đã bật.)
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(includes|storage|database|docs|tests|\.playwright-mcp)(/|$) - [F,L]
+</IfModule>
+
+<FilesMatch "\.(sql|md|ya?ml|log|ini|bak|dist)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

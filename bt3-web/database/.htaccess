@@ -1,0 +1,8 @@
+# File SQL chứa dữ liệu mẫu và mã băm mật khẩu demo: không cho tải qua web.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

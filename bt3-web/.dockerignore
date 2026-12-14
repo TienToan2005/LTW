@@ -1,0 +1,4 @@
+.playwright-mcp
+tests/out
+storage/invoices/*
+public/uploads/logos/*

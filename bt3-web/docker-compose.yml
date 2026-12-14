@@ -1,0 +1,35 @@
+# Chạy thử toàn bộ dự án không cần cài XAMPP:  docker compose up --build
+# Mở http://localhost:8080  (đổi cổng: SRM_PORT=9000 docker compose up --build)
+# Lần đầu MySQL tự nạp database/supplier_srm.sql. Muốn nạp lại từ đầu: docker compose down -v
+services:
+  db:
+    image: mysql:8.0
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    volumes:
+      - ./database/supplier_srm.sql:/docker-entrypoint-initdb.d/01-supplier_srm.sql:ro
+      - srm_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  web:
+    build: .
+    ports:
+      - "${SRM_PORT:-8080}:8080"
+    volumes:
+      - .:/app
+    environment:
+      SRM_DB_HOST: db
+      SRM_DB_USER: root
+      SRM_DB_PASS: ""
+      SRM_DEBUG: "0"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  srm_db:

@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO -->
+  <title>Stoker Woodfired — Nhà Hàng và Nông trại | Đặt Món Trực Tuyến và Đặt Bàn</title>
+  <meta name="description" content="Stoker Woodfired là nhà hàng &  theo mùa tại Stoker Woodfired. Khám phá thực đơn trực tuyến, đặt món giao tận nơi hoặc đặt bàn chỉ trong vài giây.">
+  <meta name="keywords" content="đặt món trực tuyến, thực đơn nhà hàng, đặt bàn nhà hàng, ẩm thực cao cấp, Stoker Woodfired, nông trại đến bàn ăn">
+
+  <!-- Fonts: Fraunces (display serif) + Outfit (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navLinks" data-bs-root-margin="-15% 0px -70% 0px" tabindex="0">
+
+<!-- ============ TOPBAR ============ -->
+<div class="topbar py-2 d-none d-md-block">
+  <div class="container d-flex justify-content-between align-items-center gap-4">
+    <span><i class="bi bi-geo-alt me-2"></i>44 Mạc Thị Bưởi, phường Sài Gòn, Ho Chi Minh City, Vietnam</span>
+    <span class="d-none d-lg-inline"><i class="bi bi-clock me-2"></i>Mở cửa hàng ngày · 9:00 SA – 11:00 CH</span>
+    <a href="tel:5551234567" class="text-decoration-none text-reset"><i class="bi bi-telephone me-2"></i>090 729 27 25</a>
+  </div>
+</div>
+
+<!-- ============ HEADER / NAVBAR ============ -->
+<header id="top" class="sticky-top">
+  <nav class="navbar navbar-expand-lg main-nav py-2">
+    <div class="container">
+
+      <!-- Logo -->
+      <a class="navbar-brand" href="#top" aria-label="Stoker Woodfired — trang chủ">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="22.5" fill="#20372A"/>
+          <g stroke="#F7F1E6" stroke-width="2.4" stroke-linecap="round">
+            <path d="M24 34c0-6 0-9 0-12"/>
+            <path d="M24 24c-7 0-10-5-11-11 7 0 10 4 11 11Z" fill="#D9A441" stroke="none"/>
+            <path d="M24 24c7 0 10-5 11-11-7 0-10 4-11 11Z" fill="#F7F1E6" stroke="none"/>
+          </g>
+        </svg>
+        <span><span class="brand-name d-block">Stoker Woodfired</span><span class="brand-sub">Nhà Hàng và Nông trại</span></span>
+      </a>
+
+      <!-- Links (collapse on mobile) -->
+      <div class="collapse navbar-collapse order-lg-1 flex-lg-grow-1" id="navMenu">
+        <ul class="navbar-nav mx-lg-auto" id="navLinks">
+          <li class="nav-item"><a class="nav-link" href="#visit">Vị trí</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Thực đơn</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#chef">Đầu bếp</a></li>
+          <li class="nav-item"><a class="nav-link" href="#blog">Bài viết</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Liên hệ</a></li>
+        </ul>
+      </div>
+
+      <!-- Actions -->
+      <div class="d-flex align-items-center gap-2 ms-auto order-lg-2">
+        <a href="tel:5551234567" class="icon-btn d-none d-xl-grid" aria-label="Gọi cho chúng tôi"><i class="bi bi-telephone"></i></a>
+        <button class="icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-label="Mở giỏ hàng">
+          <i class="bi bi-bag"></i><span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <a href="#reserve" class="btn btn-terra d-none d-sm-inline-flex">Đặt Bàn</a>
+        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Bật tắt menu điều hướng">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ 4.2 HERO CAROUSEL ============ -->
+<section aria-label="Điểm nhấn nổi bật">
+  <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" data-bs-pause="false" data-bs-interval="4000">
+
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Trang 1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Trang 2"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Trang 3"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <div class="hero-slide">
+          <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?w=1920" class="hero-img tint" alt="Các món ăn theo mùa được trình bày trên chiếc bàn dài kiểu nông trại">
+          <div class="hero-scrim"></div>
+          <div class="container hero-content">
+            <div class="row">
+              <div class="col-lg-8 col-xl-7">
+                <span class="hero-eyebrow hero-anim">Stoker Woodfired · Est. 2011</span>
+                <h1 class="hero-title hero-anim d2">Nguyên liệu tươi ngon,<br><em>trực tiếp từ nông trại.</em></h1>
+                <p class="hero-lede hero-anim d3">Một nhà hàng và Nông trại theo mùa, nơi mỗi món ăn bắt đầu từ một nông trại gần đó — và kết thúc bằng một ly cocktail thủ công dưới ánh đèn lung linh.</p>
+                <div class="d-flex flex-wrap gap-3 mt-4 hero-anim d4">
+                  <a href="#menu" class="btn btn-terra">Khám Phá Thực Đơn</a>
+                  <a href="#reserve" class="btn btn-cream-outline">Đặt Bàn</a>
+                </div>
+                <div class="d-flex align-items-center gap-2 mt-4 hero-anim d4 hero-rating">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  <span class="ms-1">4.9 · Được yêu thích bởi hơn 2.400 thực khách</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <div class="hero-slide">
+          <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?w=1920" class="hero-img tint" alt="Đầu bếp hoàn thành đĩa nếm thử tại quầy phục vụ">
+          <div class="hero-scrim"></div>
+          <div class="container hero-content">
+            <div class="row">
+              <div class="col-lg-8 col-xl-7">
+                <span class="hero-eyebrow hero-anim">Món Mới Theo Mùa</span>
+                <h2 class="hero-title hero-anim d2">Thực Đơn Mùa Thu Hoạch,<br><em>thứ Sáu và thứ Bảy hàng tuần.</em></h2>
+                <p class="hero-lede hero-anim d3">Năm món ăn được thiết kế dựa trên nguyên liệu thu hoạch trong tuần từ các nông trại đối tác — kết hợp cùng rượu vang hảo hạng chọn lọc tại bàn của bạn.</p>
+                <div class="d-flex flex-wrap gap-3 mt-4 hero-anim d4">
+                  <a href="#menu" class="btn btn-terra">Xem Thực Đơn</a>
+                  <a href="#reserve" class="btn btn-cream-outline">Đặt Chỗ Ngay</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-item">
+        <div class="hero-slide">
+          <img src="https://images.unsplash.com/photo-1505826759037-406b40feb4cd?w=1920" class="hero-img tint" alt="Không gian nhà hàng ấm cúng">
+          <div class="hero-scrim"></div>
+          <div class="container hero-content">
+            <div class="row">
+              <div class="col-lg-8 col-xl-7">
+                <span class="hero-eyebrow hero-anim">Đặt Món Trực Tuyến</span>
+                <h2 class="hero-title hero-anim d2">Đang thèm ăn đêm nay?<br><em>Giao hàng trong 35 phút.</em></h2>
+                <p class="hero-lede hero-anim d3">Đầy đủ thực đơn, đóng gói cẩn thận — miễn phí giao hàng cho đơn từ 500.000đ trong khu vực Stoker Woodfired.</p>
+                <div class="d-flex flex-wrap gap-3 mt-4 hero-anim d4">
+                  <a href="#menu" class="btn btn-terra">Đặt Món Ngay</a>
+                  <a href="#visit" class="btn btn-cream-outline">Tìm Chúng Tôi</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="ctrl" aria-hidden="true"><i class="bi bi-arrow-left"></i></span>
+      <span class="visually-hidden">Trước</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="ctrl" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+      <span class="visually-hidden">Sau</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-group" id="marqueeGroup">
+      <span>Bếp Nướng Củi</span><i class="bi bi-flower1"></i>
+      <span>26 Nông Trại Đối Tác</span><i class="bi bi-flower1"></i>
+      <span>Thực Đơn Theo Mùa</span><i class="bi bi-flower1"></i>
+      <span>Cocktail Thủ Công</span><i class="bi bi-flower1"></i>
+      <span>Nông Sản Hữu Cơ</span><i class="bi bi-flower1"></i>
+      <span>Bánh Nướng Trong Ngày</span><i class="bi bi-flower1"></i>
+    </div>
+    <!-- duplicated for seamless loop -->
+    <div class="marquee-group">
+      <span>Bếp Nướng Củi</span><i class="bi bi-flower1"></i>
+      <span>26 Nông Trại Đối Tác</span><i class="bi bi-flower1"></i>
+      <span>Thực Đơn Theo Mùa</span><i class="bi bi-flower1"></i>
+      <span>Cocktail Thủ Công</span><i class="bi bi-flower1"></i>
+      <span>Nông Sản Hữu Cơ</span><i class="bi bi-flower1"></i>
+      <span>Bánh Nướng Trong Ngày</span><i class="bi bi-flower1"></i>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 4.3 MENU CATEGORIES GRID ============ -->
+<section class="section-pad" aria-label="Các danh mục thực đơn">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Gian Bếp</span>
+      <h2 class="sec-title">Duyệt theo <em>bữa ăn</em>, thưởng thức đến miếng cuối cùng.</h2>
+      <p class="text-body-secondary mt-3 mb-0">Sáu bộ sưu tập hiện tại, được đổi mới theo mùa. Hãy chọn một bữa ăn để chuyển thẳng đến thực đơn trực tiếp bên dưới.</p>
+    </div> 
+
+  <div class="row g-3 mt-1">
+      <div class="col-12 col-md-7" data-aos="fade-up" data-aos-delay="100">
+        <a href="#menu" class="cat-card cat-tall" data-filter-jump="dinner">
+          <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=900" alt="Bữa Tối">
+          <div class="cat-card-body d-flex justify-content-between align-items-end w-100">
+            <h3 class="cat-title">Bữa tối</h3>
+            <span class="cat-btn-outline">Xem Thực Đơn</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-md-5">
+        <a href="#menu" class="cat-card cat-tall" data-filter-jump="lunch">
+          <img src="https://images.unsplash.com/photo-1612874742237-6526221588e3?w=800" alt="Bữa Trưa">
+          <div class="cat-card-body d-flex justify-content-between align-items-end w-100">
+            <h3 class="cat-title">Bữa trưa</h3>
+            <span class="cat-btn-outline">Xem Thực Đơn</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-12 col-md-5">
+        <a href="#menu" class="cat-card cat-tall" data-filter-jump="appetizers">
+          <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=800" alt="Khai Vị">
+          <div class="cat-card-body d-flex justify-content-between align-items-end w-100">
+            <h3 class="cat-title">Món khai vị</h3>
+            <span class="cat-btn-outline">Xem Thực Đơn</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-md-7">
+        <a href="#menu" class="cat-card cat-tall" data-filter-jump="breakfast">
+          <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=800" alt="Bữa Sáng">
+          <div class="cat-card-body d-flex justify-content-between align-items-end w-100">
+            <h3 class="cat-title">Bữa sáng</h3>
+            <span class="cat-btn-outline">Xem Thực Đơn</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <a href="#menu" class="cat-card cat-short" data-filter-jump="desserts">
+          <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=800" alt="Tráng Miệng">
+          <div class="cat-card-body d-flex justify-content-between align-items-end w-100">
+            <h3 class="cat-title">Món tráng miệng</h3>
+            <span class="cat-btn-outline">Xem Thực Đơn</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-md-8">
+        <a href="#menu" class="cat-card cat-short" data-filter-jump="cocktails">
+          <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=900" alt="Cocktails">
+          <div class="cat-card-body d-flex justify-content-between align-items-end w-100">
+            <h3 class="cat-title">Cocktails</h3>
+            <span class="cat-btn-outline">Xem Thực Đơn</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4.4 ONLINE ORDERING / MENU GRID ============ -->
+<section class="section-pad bg-paper" id="menu" aria-label="Thực đơn đặt hàng trực tuyến">
+  <div class="container">
+    <div class="d-lg-flex justify-content-between align-items-end gap-4" data-aos="fade-up">
+      <div class="sec-head mb-lg-0">
+        <span class="eyebrow">Đặt Món Trực Tuyến</span>
+        <h2 class="sec-title">Thực đơn <em>tối nay</em>, giao thẳng đến cửa nhà.</h2>
+        <p class="text-body-secondary mt-3 mb-0">Nhấn nút <strong>Thêm</strong> vào bất kỳ món nào thu hút bạn — đơn hàng của bạn sẽ được tổng hợp ở bảng điều khiển bên cạnh và trong giỏ hàng ở phía trên trang.</p>
+      </div>
+    </div>
+
+    <!-- Category filter pills -->
+    <div class="row mt-4" data-aos="fade-up">
+      <div class="col-md-6 col-lg-5">
+        <div class="position-relative">
+          <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+          <input type="text" id="searchInput" class="form-control ps-5 py-2 rounded-pill border-secondary-subtle" placeholder="Tìm kiếm món ăn (VD: Bò, Cá hồi...)">
+        </div>
+      </div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-4" data-aos="fade-up" role="group" aria-label="Lọc thực đơn theo danh mục">
+      <button class="pill active" data-filter="all">Tất cả</button>
+      <button class="pill" data-filter="breakfast">Bữa sáng</button>
+      <button class="pill" data-filter="lunch">Bữa trưa</button>
+      <button class="pill" data-filter="dinner">Bữa tối</button>
+      <button class="pill" data-filter="appetizers">Khai vị</button>
+      <button class="pill" data-filter="desserts">Tráng miệng</button>
+      <button class="pill" data-filter="cocktails">Cocktail</button>
+      <button class="pill" data-filter="combo">Combo</button>
+      <button class="pill" data-filter="sides">Ăn kèm</button>
+    </div>
+
+    <div class="row g-4 mt-2">
+      <!-- Product grid -->
+      <div class="col-lg-8">
+        <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-xxl-3" id="menuGrid">
+          <!-- rendered by JS -->
+        </div>
+
+        <nav aria-label="Điều hướng thực đơn" class="mt-5">
+          <ul class="pagination justify-content-center" id="menuPagination">
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Order summary sidebar -->
+      <div class="col-lg-4">
+        <aside class="order-panel" aria-label="Tóm tắt đơn hàng của bạn">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h3 class="order-title mb-0"><i class="bi bi-receipt me-2"></i>Đơn Hàng Của Bạn</h3>
+            <button class="order-clear d-none" data-clear-cart><i class="bi bi-trash3 me-1"></i>Xóa</button>
+          </div>
+          <div id="panelLines"></div>
+          <div id="panelSummary" class="d-none"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4.5 INFO & HOURS BAR ============ -->
+<section class="info-bar section-pad" id="visit" aria-label="Vị trí, liên hệ và giờ mở cửa">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="info-label">Ghé Thăm Chúng Tôi</div>
+          <p class="info-big mb-2">44 Mạc Thị Bưởi<br>Quận 1, TP. Hồ Chí Minh</p>
+          
+          <!-- Google Maps Iframe -->
+          <div class="mt-3 mb-3">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.4678857467664!2d106.70258161526034!3d10.775429192321946!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f46b5a32ec9%3A0x6e9f1311de173426!2sStoker%20Woodfired%20Grill%20%26%20Bar!5e0!3m2!1sen!2svn!4v1693845000000!5m2!1sen!2svn" 
+                    width="100%" 
+                    height="180" 
+                    style="border:0; border-radius: 12px; filter: grayscale(20%) contrast(120%);" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Stoker+Woodfired+Grill+%26+Bar,+44+Mạc+Thị+Bưởi,+Quận+1,+TP.+Hồ+Chí+Minh" target="_blank" class="cat-link"><i class="bi bi-map me-1"></i>Chỉ đường tới nhà hàng</a>
+      </div>
+      
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="info-label">Giờ Mở Cửa</div>
+        <ul class="hours" id="hoursList">
+          <li data-day="0"><span>Thứ Hai</span><span class="leader"></span><span>9:00 SA – 11:00 CH</span></li>
+          <li data-day="1"><span>Thứ Ba</span><span class="leader"></span><span>9:00 SA – 11:00 CH</span></li>
+          <li data-day="2"><span>Thứ Tư</span><span class="leader"></span><span>9:00 SA – 11:00 CH</span></li>
+          <li data-day="3"><span>Thứ Năm</span><span class="leader"></span><span>9:00 SA – 11:00 CH</span></li>
+          <li data-day="4"><span>Thứ Sáu</span><span class="leader"></span><span>9:00 SA – 11:00 CH</span></li>
+          <li data-day="5"><span>Thứ Bảy</span><span class="leader"></span><span>9:00 SA – 11:00 CH</span></li>
+          <li data-day="6"><span>Chủ Nhật</span><span class="leader"></span><span>9:00 SA – 11:00 CH</span></li>
+        </ul>
+        <p class="small opacity-50 mt-2 mb-0">Bếp nhận order cuối cùng 30 phút trước khi đóng cửa.</p>
+      </div>
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="info-label">Liên Hệ</div>
+        <a href="tel:5551234567" class="info-big d-block text-decoration-none text-reset mb-2">555-123-4567</a>
+        <a href="mailto:hello@farmtotable.com" class="footer-link mb-3">hello@farmtotable.com</a>
+        <p class="opacity-75 mb-0">Đặt tiệc lớn, sự kiện riêng tư và báo chí — hãy liên hệ và chúng tôi sẽ sắp xếp bàn cho bạn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4.6 RESERVATION + FAQ ============ -->
+<section class="section-pad" id="reserve" aria-label="Đặt bàn">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5" data-aos="fade-right">
+        <span class="eyebrow">Đặt Bàn</span>
+        <h2 class="sec-title">Giữ chỗ ngồi <em>cạnh cửa sổ.</em></h2>
+        <p class="text-body-secondary mt-3">Bàn trống được mở trước 30 ngày và những vị trí đẹp sẽ hết rất nhanh — đặc biệt là chiều tối thứ Sáu. Đặt bàn trực tuyến chỉ mất khoảng một phút.</p>
+
+        <div class="values-wrap mt-4">
+          <div class="value-item"><div class="value-icon"><i class="bi bi-lightning-charge"></i></div><div><h3>Xác nhận tức thì</h3><p>Bàn của bạn sẽ được giữ ngay khi bạn nhấn xác nhận.</p></div></div>
+          <div class="value-item"><div class="value-icon"><i class="bi bi-credit-card-2-front"></i></div><div><h3>Không cần thẻ</h3><p>Đặt bàn miễn phí; có thể hủy trước 2 giờ.</p></div></div>
+          <div class="value-item"><div class="value-icon"><i class="bi bi-people"></i></div><div><h3>Nhóm tối đa 8 người</h3><p>Nhóm từ 9 người trở lên? Vui lòng gọi cho chúng tôi để sắp xếp bàn dài.</p></div></div>
+        </div>
+
+        <div class="call-card mt-4">
+          <div class="call-icon"><i class="bi bi-telephone"></i></div>
+          <div>
+            <div class="fw-bold">Bạn muốn gọi điện thoại?</div>
+            <a href="tel:5551234567" class="text-decoration-none text-body-secondary">555-123-4567 · hàng ngày 9 SA – 9 CH</a>
+          </div>
+        </div>
+
+        <!-- FAQ accordion -->
+        <h3 class="font-serif fs-5 fw-semibold mt-5 mb-3">Cần biết</h3>
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h4 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Nhà hàng có nhận khách không đặt trước không?</button></h4>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Luôn sẵn sàng — khu vực quầy bar và bốn bàn chung mở cửa đón khách không đặt trước mỗi tối. Chúng tôi luôn khuyến khích đặt bàn trước vào cuối tuần.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Nhà hàng có phục vụ thực đơn ăn kiêng không?</button></h4>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Có — các món thuần chay, không gluten và các yêu cầu dị ứng đều được đáp ứng nếu được báo trước. Hãy để lại ghi chú trong phần đặt bàn và gian bếp sẽ điều chỉnh phù hợp.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Tôi có thể đỗ xe ở đâu?</button></h4>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Bãi đỗ xe rải sỏi phía sau tòa nhà mở miễn phí cả ngày. Vào tối Thứ 6 và Thứ 7, chúng tôi có nhân viên đỗ xe miễn phí từ cổng chính.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Chính sách hủy bàn là gì?</button></h4>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Hủy bàn miễn phí trước 2 giờ thông qua điện thoại hoặc theo đường link trong email xác nhận. Nếu bạn không đến mà không báo trước (với nhóm trên 4 người), bạn có thể mất ưu tiên cho lần đặt bàn tiếp theo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 offset-lg-1" data-aos="fade-left">
+        <div class="res-card">
+          <h3 class="font-serif fs-4 fw-semibold mb-1">Đặt Bàn Ngay</h3>
+          <p class="text-body-secondary small mb-4">Xác nhận sẽ được gửi vào hộp thư của bạn trong vòng một phút.</p>
+
+          <!-- Success alert (shown after valid submit) -->
+          <div class="alert alert-success d-none align-items-start gap-2" id="resSuccess" role="alert">
+            <i class="bi bi-check-circle-fill mt-1"></i><span id="resAlertText"></span>
+          </div>
+
+          <form id="resForm" class="row g-3" novalidate>
+            <div class="col-md-6">
+              <label for="resName" class="form-label">Họ và tên</label>
+              <input type="text" class="form-control" id="resName" placeholder="Nguyễn Văn A" required>
+              <div class="invalid-feedback">Vui lòng cho biết tên của bạn.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="resEmail" class="form-label">Email</label>
+              <input type="email" class="form-control" id="resEmail" placeholder="you@example.com" required>
+              <div class="invalid-feedback">Cần một email hợp lệ để xác nhận.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="resPhone" class="form-label">Số điện thoại</label>
+              <input type="tel" class="form-control" id="resPhone" placeholder="090-000-0000" pattern="[0-9\-+() ]{7,}" required>
+              <div class="invalid-feedback">Vui lòng nhập số điện thoại để chúng tôi liên lạc.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="resGuests" class="form-label">Số lượng khách</label>
+              <select class="form-select" id="resGuests" required>
+                <option value="" selected disabled>Chọn…</option>
+                <option>1 Khách</option><option selected>2 Khách</option><option>3 Khách</option>
+                <option>4 Khách</option><option>5 Khách</option><option>6 Khách</option>
+                <option>7 Khách</option><option>8 Khách</option><option>9+ (phòng riêng)</option>
+              </select>
+              <div class="invalid-feedback">Chúng tôi nên chuẩn bị bàn cho bao nhiêu người?</div>
+            </div>
+            <div class="col-md-6">
+              <label for="resDate" class="form-label">Ngày</label>
+              <input type="date" class="form-control" id="resDate" required>
+              <div class="invalid-feedback">Chọn một ngày bạn muốn đến.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="resTime" class="form-label">Giờ</label>
+              <select class="form-select" id="resTime" required>
+                <option value="" selected disabled>Chọn giờ…</option>
+                <option>9:00 SA</option><option>9:30 SA</option><option>10:00 SA</option><option>10:30 SA</option>
+                <option>11:00 SA</option><option>11:30 SA</option><option>12:00 CH</option><option>12:30 CH</option>
+                <option>1:00 CH</option><option>1:30 CH</option><option>2:00 CH</option><option>5:00 CH</option>
+                <option>5:30 CH</option><option>6:00 CH</option><option selected>6:30 CH</option><option>7:00 CH</option>
+                <option>7:30 CH</option><option>8:00 CH</option><option>8:30 CH</option><option>9:00 CH</option>
+              </select>
+              <div class="invalid-feedback">Vui lòng chọn thời gian.</div>
+            </div>
+            <div class="col-12">
+              <label for="resNotes" class="form-label">Yêu cầu đặc biệt <span class="text-body-secondary fw-normal">(tùy chọn)</span></label>
+              <textarea class="form-control" id="resNotes" rows="3" placeholder="Dị ứng thực phẩm, tiệc kỷ niệm, bàn cạnh cửa sổ, ghế cho trẻ em…"></textarea>
+            </div>
+            <div class="col-12 mt-4">
+              <button type="submit" class="btn btn-terra w-100"><i class="bi bi-calendar-check me-2"></i>Xác Nhận Đặt Bàn</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4.7 ABOUT / STORY ============ -->
+<section class="section-pad bg-paper" id="about" aria-label="Về Stoker Woodfired">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="position-relative">
+          <img src="https://picsum.photos/seed/ftt-about-farm/900/1000.jpg" class="about-img tint w-100" style="aspect-ratio:9/10;object-fit:cover" alt="Nông dân xếp các thùng nông sản lên xe tải của nhà hàng">
+        </div>
+      </div>
+      <div class="col-lg-5 offset-lg-1" data-aos="fade-up">
+        <span class="eyebrow">Câu Chuyện Của Chúng Tôi</span>
+        <h2 class="sec-title">Một nhà hàng bắt đầu từ <em>một cánh đồng.</em></h2>
+        <p class="text-body-secondary mt-3">Stoker Woodfired bắt đầu vào năm 2011 với một lò củi, hai mươi hai chiếc ghế, và một cái bắt tay với trang trại trồng rau của nhà Henderson ở cuối con đường. Mười bốn năm sau, danh sách đối tác đã tăng lên 26 trang trại — nhưng nguyên tắc thì không thay đổi: nếu không được trồng gần đây trong mùa này, nó sẽ không có trên đĩa thức ăn của bạn.</p>
+        <p class="text-body-secondary">Khu Nông trại ra đời muộn hơn, với ánh sáng dịu nhẹ, đĩa than xoay tròn trên máy hát, và một quầy bar coi trọng các loại rau củ cũng như các loại rượu mạnh.</p>
+
+        <div class="values-wrap mt-4">
+          <div class="value-item"><div class="value-icon"><i class="bi bi-flower2"></i></div><div><h3>Nguyên liệu hữu cơ</h3><p>Nông sản được chứng nhận hữu cơ, thịt chăn thả tự nhiên, không bao giờ dùng nguyên liệu kém chất lượng.</p></div></div>
+          <div class="value-item"><div class="value-icon"><i class="bi bi-award"></i></div><div><h3>Đầu Bếp Tài Hoa</h3><p>Đội ngũ được đào tạo về kỹ thuật nướng củi, lên men và mổ thịt truyền thống.</p></div></div>
+          <div class="value-item"><div class="value-icon"><i class="bi bi-emoji-smile"></i></div><div><h3>Không Khí Ấm Cúng</h3><p>Gỗ ấm, ánh nến và một không gian được thiết kế để bạn muốn nán lại lâu hơn.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4.7b CHEF ============ -->
+<section class="section-pad" id="chef" aria-label="Gặp gỡ đầu bếp">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5" data-aos="fade-up">
+        <span class="eyebrow">Gặp gỡ Đầu bếp</span>
+        <h2 class="sec-title">Nấu ăn là hành trình tiếp nối <em>của việc làm nông.</em></h2>
+        <p class="text-body-secondary mt-3">Bếp trưởng Elena Marsh đã dành một thập kỷ trong các nhà bếp thành phố lớn trước khi đánh đổi guồng quay của các thực đơn nếm thử để tham gia chuyến đi chợ nông sản sáng thứ Ba. Cách nấu ăn của cô ấy rất trực diện: ít nguyên liệu trên đĩa, mỗi loại đều được trồng bởi một người mà cô ấy biết rõ tên.</p>
+        <p class="text-body-secondary">Thực đơn của cô thay đổi vào ngày những chuyến xe tải đến — đôi khi là giữa tuần, thỉnh thoảng là ngay giữa giờ phục vụ.</p>
+
+        <div class="row g-4 mt-4">
+          <div class="col-4"><div class="stat-num">14</div><div class="stat-label">Năm kinh nghiệm</div></div>
+          <div class="col-4 border-start ps-4"><div class="stat-num">26</div><div class="stat-label">Nông trại đối tác</div></div>
+          <div class="col-4 border-start ps-4"><div class="stat-num">1</div><div class="stat-label">Lò nướng củi</div></div>
+        </div>
+        <div class="signature mt-4">Elena Marsh</div>
+      </div>
+      <div class="col-lg-6 offset-lg-1" data-aos="fade-up">
+        <div class="position-relative">
+          <img src="https://kyluc.vn/Editor/assets/01%201%20a%20best/010%20dau%20bep.jpg" class="about-img tint w-100" style="aspect-ratio:4/5;object-fit:cover" alt="Đầu bếp Elena Marsh đang trang trí món ăn trong bếp">
+          <!-- Rotating stamp -->
+          <div class="stamp-wrap" aria-hidden="true">
+            <svg class="stamp" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="58" fill="#172A20"/>
+              <circle cx="60" cy="60" r="33" fill="none" stroke="rgba(247,241,230,.35)" stroke-width="1" stroke-dasharray="3 4"/>
+              <defs><path id="stampCircle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+              <text fill="#E8C793" font-size="10" font-weight="600" letter-spacing="2.6" font-family="Outfit, sans-serif">
+                <textPath href="#stampCircle">Stoker Woodfired · EST. 2011 · SEASONAL ·</textPath>
+              </text>
+              <g transform="translate(60 63)" stroke="#F7F1E6" stroke-width="2.2" stroke-linecap="round" fill="none">
+                <path d="M0 14 C0 8 0 4 0 1"/>
+                <path d="M0 3 C-8 3 -12 -3 -13 -10 C-6 -10 -1 -4 0 3Z" fill="#D9A441" stroke="none"/>
+                <path d="M0 3 C8 3 12 -3 13 -10 C6 -10 1 -4 0 3Z" fill="#F7F1E6" stroke="none"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4.8 Đanh gia mon an ============ -->
+<section class="section-pad bg-paper" id="reviews" aria-label="Đánh giá của khách hàng">
+  <div class="container">
+    <div class="d-lg-flex justify-content-between align-items-end gap-4" data-aos="fade-up">
+      <div class="sec-head">
+        <span class="eyebrow">Sổ Lưu Bút Thực Khách</span>
+        <h2 class="sec-title">Những gì <em>thực khách</em> của chúng tôi chia sẻ.</h2>
+      </div>
+      <div class="d-flex align-items-center gap-3 mt-4 mt-lg-0">
+        <span class="font-serif fw-semibold" style="font-size:2.6rem;line-height:1;color:var(--forest)">4.9</span>
+        <div>
+          <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <div class="post-meta mt-1">Hơn 2,400 đánh giá đã xác thực</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-2" data-aos="fade-up">
+      <!-- Featured quote -->
+      <div class="col-lg-5">
+        <figure class="quote-card featured mb-0 d-flex flex-column">
+          <i class="bi bi-quote fs-2" style="color:var(--gold)"></i>
+          <blockquote class="quote-text flex-grow-1 mt-2">"Món bò ribeye ở đây thật xứng đáng với chuyến đi đến Hồ Chí Minh — nhưng chính cảm giác tuyệt vời mà không gian mang lại mới là thứ khiến chúng tôi tiếp tục quay lại. Bạn có thể cảm nhận được sự tỉ mỉ trong từng thứ, ngay từ giỏ bánh mì."</blockquote>
+          <figcaption class="d-flex align-items-center gap-3 mt-4">
+            <img src="https://picsum.photos/seed/ftt-guest1/96/96.jpg" class="avatar tint" alt="Chân dung Marcus T.">
+            <div><div class="fw-bold">Marcus T.</div><div class="small opacity-75">Khách quen từ 2016</div></div>
+            <div class="stars ms-auto"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          </figcaption>
+        </figure>
+      </div>
+      <!-- Two stacked quotes -->
+      <div class="col-lg-7 d-flex flex-column gap-4">
+        <figure class="quote-card mb-0 flex-grow-1">
+          <div class="stars mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <blockquote class="quote-text">"Đặt bàn ăn tối kỷ niệm trực tuyến chưa đầy một phút. Món cá hồi nướng gỗ tuyết tùng thật hoàn hảo, và đội ngũ nhân viên đã đối xử với chúng tôi như người nhà suốt cả đêm."</blockquote>
+          <figcaption class="d-flex align-items-center gap-3 mt-3">
+            <img src="https://picsum.photos/seed/ftt-guest2/96/96.jpg" class="avatar tint" alt="Chân dung Priya và Dev R.">
+            <div><div class="fw-bold">Priya và Dev R.</div><div class="post-meta">Bữa tối kỷ niệm, Tháng 10</div></div>
+          </figcaption>
+        </figure>
+        <figure class="quote-card mb-0 flex-grow-1">
+          <div class="stars mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <blockquote class="quote-text">"Tôi gọi món burger bò rừng vào mỗi thứ Sáu. Luôn nóng hổi, luôn chuẩn vị — hoàn toàn là dịch vụ giao thức ăn ngon nhất trong thung lũng."</blockquote>
+          <figcaption class="d-flex align-items-center gap-3 mt-3">
+            <img src="https://picsum.photos/seed/ftt-guest3/96/96.jpg" class="avatar tint" alt="Chân dung Dana K.">
+            <div><div class="fw-bold">Dana K.</div><div class="post-meta">Khách quen đặt giao hàng hàng tuần</div></div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4.9 BLOG / CULINARY STORIES ============ -->
+<section class="section-pad" id="blog" aria-label="Bài viết ẩm thực">
+  <div class="container">
+    <div class="sec-head" data-aos="fade-up">
+      <span class="eyebrow">Tạp Chí Ẩm Thực</span>
+      <h2 class="sec-title">Câu chuyện từ <em>gian bếp và cánh đồng.</em></h2>
+    </div>
+
+    <div class="row g-4 mt-1" data-aos="fade-up">
+      <!-- Featured article (p1) -->
+      <article class="col-lg-7">
+        <div class="post-card">
+          <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=960" class="tint w-100" style="aspect-ratio:16/8.5;object-fit:cover" alt="Thịt bò ủ khô trong tủ lạnh chuyên dụng" loading="lazy">
+          <div class="post-body">
+            <span class="post-chip">Kiến Thức Bếp Trưởng</span>
+            <h3 class="mt-3"><button class="bg-transparent border-0 p-0 text-start" data-post="p1" style="all:unset;cursor:pointer"><span class="font-serif fw-semibold" style="color:inherit;font-size:inherit">Nghệ Thuật Ủ Bò Khô (Dry-Aged Beef) - Bí Quyết Của Bít Tết Hoàn Hảo</span></button></h3>
+            <p class="text-body-secondary mb-3">Tại Stoker Woodfired, mọi miếng bít tết bạn thưởng thức đều trải qua ít nhất 34 ngày trong phòng ủ chuyên dụng để cô đặc hương vị và đạt độ mềm tan chảy...</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="post-meta"><i class="bi bi-calendar3 me-1"></i>12 Tháng 10 · 5 phút đọc</span>
+              <a href="#" class="read-more" data-post="p1">Đọc thêm <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="col-lg-5 d-flex flex-column gap-4">
+        <!-- Article p2 -->
+        <article class="post-row flex-grow-1">
+          <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=320" class="tint" alt="Ly vang đỏ tinh tế trên bàn tiệc" loading="lazy">
+          <div class="d-flex flex-column">
+            <span class="post-chip align-self-start">Góc Rượu Vang</span>
+            <h3 class="mt-2"><button data-post="p2">Quy Tắc Ghép Đôi: Rượu Vang Và Ẩm Thực Âu Tinh Tế</button></h3>
+            <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+              <span class="post-meta">05 Tháng 10 · 4 phút</span>
+              <a href="#" class="read-more pt-0" data-post="p2">Đọc thêm <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+        
+        <!-- Article p3 -->
+        <article class="post-row flex-grow-1">
+          <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=320" class="tint" alt="Món tráng miệng Tiramisu phủ bột cacao" loading="lazy">
+          <div class="d-flex flex-column">
+            <span class="post-chip align-self-start">Câu Chuyện Món Ăn</span>
+            <h3 class="mt-2"><button data-post="p3">Tiramisu - Lời Thì Thầm Ngọt Ngào Từ Nước Ý</button></h3>
+            <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+              <span class="post-meta">28 Tháng 9 · 3 phút</span>
+              <a href="#" class="read-more pt-0" data-post="p3">Đọc thêm <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 4.10 FOOTER ============ -->
+<footer class="site-footer pt-5" id="contact">
+  <div class="container">
+    <div class="row g-5 pb-5">
+      <div class="col-lg-4">
+        <a class="navbar-brand mb-3 d-inline-flex" href="#top">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="22.5" fill="#F7F1E6"/>
+            <g stroke="#172A20" stroke-width="2.4" stroke-linecap="round">
+              <path d="M24 34c0-6 0-9 0-12"/>
+              <path d="M24 24c-7 0-10-5-11-11 7 0 10 4 11 11Z" fill="#C05B2B" stroke="none"/>
+              <path d="M24 24c7 0 10-5 11-11-7 0-10 4-11 11Z" fill="#172A20" stroke="none"/>
+            </g>
+          </svg>
+          <span><span class="brand-name d-block" style="color:var(--cream)">Stoker Woodfired</span><span class="brand-sub" style="color:rgba(247,241,230,.55)">Nhà Hàng và Nông trại</span></span>
+        </a>
+        <p class="mt-2 mb-4" style="font-size:.95rem">Một gian bếp và Nông trại theo mùa tại Stoker Woodfired, phục vụ các món ăn trực tiếp từ trang trại, món nướng củi và cocktail thủ công từ năm 2011.</p>
+        <div class="d-flex gap-2">
+          <a href="https://www.instagram.com/stokerwoodfiredgrill/" target="_blank" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.facebook.com/stokerwoodfiredgrill/" target="_blank" class="social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.tripadvisor.com/" target="_blank" class="social-btn" aria-label="TripAdvisor"><i class="bi bi-shop"></i></a>
+          <a href="https://www.youtube.com/results?search_query=dry+aged+beef+wood+fired" target="_blank" class="social-btn" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h3 class="footer-h">Khám Phá</h3>
+        <ul class="list-unstyled">
+          <li><a class="footer-link" href="#menu">Thực đơn</a></li>
+          <li><a class="footer-link" href="#reserve">Đặt bàn</a></li>
+          <li><a class="footer-link" href="#about">Câu chuyện của chúng tôi</a></li>
+          <li><a class="footer-link" href="#chef">Đầu bếp</a></li>
+          <li><a class="footer-link" href="#blog">Tạp chí</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <h3 class="footer-h">Liên Hệ</h3>
+        <ul class="list-unstyled">
+          <li class="mb-2"><i class="bi bi-geo-alt me-2"></i>44 Mạc Thị Bưởi, phường Sài Gòn, Ho Chi Minh City, Vietnam</li>
+          <li class="mb-2"><i class="bi bi-telephone me-2"></i><a href="tel:5551234567" class="footer-link">090 729 27 25</a></li>
+          <li class="mb-2"><i class="bi bi-envelope me-2"></i><a href="mailto:marketing@tribe-hospitality.com" class="footer-link">marketing@tribe-hospitality.com</a></li>
+          <li><i class="bi bi-clock me-2"></i>Hàng ngày · 9:00 SA – 11:00 CH</li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3">
+        <h3 class="footer-h">Bản Tin Nông Trại</h3>
+        <p class="mb-3" style="font-size:.92rem">Thực đơn theo mùa, tiệc tối mùa thu hoạch và thỉnh thoảng là các công thức bí mật — mỗi tháng một lần, không hơn.</p>
+        <form id="newsForm" novalidate>
+          <div class="input-group">
+            <input type="email" class="form-control" id="newsEmail" placeholder="Địa chỉ email của bạn" aria-label="Email đăng ký nhận bản tin" required>
+            <button class="btn btn-terra" type="submit" aria-label="Đăng ký"><i class="bi bi-send"></i></button>
+          </div>
+          <div class="small mt-2 d-none" id="newsOk" style="color:var(--gold)"><i class="bi bi-check-circle me-1"></i>Bạn đã có trong danh sách — ly đầu tiên do chúng tôi mời.</div>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom py-4 d-flex flex-column flex-md-row justify-content-between gap-2" style="font-size:.85rem">
+      <span>© 2025 Stoker Woodfired Restaurant và Nông trại. Bảo lưu mọi quyền.</span>
+      <span>Trồng tại Stoker Woodfired · Nấu trên bếp củi</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART OFFCANVAS DRAWER ============ -->
+<div class="offcanvas offcanvas-end cart-drawer" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerLabel">
+  <div class="offcanvas-header border-bottom" style="border-color:rgba(247,241,230,.15)!important">
+    <h5 class="offcanvas-title" id="cartDrawerLabel"><i class="bi bi-bag me-2"></i>Đơn Hàng Của Bạn <span class="opacity-75" id="drawerCount"></span></h5>
+    <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Đóng"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column">
+    <div id="drawerLines" class="flex-grow-1"></div>
+    <div id="drawerSummary" class="d-none"></div>
+  </div>
+</div>
+
+<!-- ============ QUICK VIEW MODAL ============ -->
+<div class="modal fade" id="quickView" tabindex="-1" aria-labelledby="qvName" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="row g-0">
+        <div class="col-md-6 d-none d-md-block">
+          <img id="qvImg" src="" alt="" class="tint w-100 h-100" style="object-fit:cover;min-height:420px">
+        </div>
+        <div class="col-md-6">
+          <div class="p-4 p-lg-5 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <span class="post-chip d-none" id="qvTag"></span>
+              <button type="button" class="drawer-close" style="border-color:var(--line);color:var(--forest)" data-bs-dismiss="modal" aria-label="Đóng"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <h3 class="font-serif fs-3 fw-semibold mt-3" id="qvName"></h3>
+            <img id="qvImgMobile" src="" alt="" class="tint rounded-4 d-md-none my-3 w-100" style="aspect-ratio:16/10;object-fit:cover">
+            <p class="text-body-secondary" id="qvDesc"></p>
+            <div class="d-flex align-items-center gap-3 mt-2">
+              <span class="font-serif fs-3 fw-semibold" id="qvPrice" style="color:var(--forest)"></span>
+              <div class="stepper" style="border-color:var(--line)">
+                <button type="button" style="border-color:var(--line);color:var(--forest)" id="qvDec" aria-label="Giảm số lượng"><i class="bi bi-dash"></i></button>
+                <span id="qvQty" style="color:var(--ink)">1</span>
+                <button type="button" style="border-color:var(--line);color:var(--forest)" id="qvInc" aria-label="Tăng số lượng"><i class="bi bi-plus"></i></button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-terra w-100 mt-4 mt-auto" id="qvAdd"><i class="bi bi-bag-plus me-2"></i>Thêm Vào Giỏ Hàng</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <!-- Pane: form -->
+      <div id="ckFormPane">
+        <div class="modal-header border-0 pb-0">
+          <h3 class="font-serif fs-4 fw-semibold" id="checkoutTitle"><i class="bi bi-bag-check me-2"></i>Thanh Toán</h3>
+          <button type="button" class="drawer-close" style="border-color:var(--line);color:var(--forest)" data-bs-dismiss="modal" aria-label="Đóng"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="modal-body">
+          <form id="ckForm" class="row g-4" novalidate>
+            <div class="col-lg-7">
+              <label class="form-label d-block">Bạn muốn nhận món như thế nào?</label>
+              <div class="d-flex gap-2 mb-1">
+                <input type="radio" class="btn-check" name="fulfill" id="fulDelivery" checked>
+                <label class="btn btn-check-card flex-fill" for="fulDelivery"><i class="bi bi-bicycle me-1"></i>Giao Hàng<small>$4.95 · miễn phí đơn từ $60</small></label>
+                <input type="radio" class="btn-check" name="fulfill" id="fulPickup">
+                <label class="btn btn-check-card flex-fill" for="fulPickup"><i class="bi bi-shop me-1"></i>Đến Lấy<small>Chuẩn bị xong trong ~20 phút</small></label>
+              </div>
+
+              <div class="row g-3 mt-2">
+                <div class="col-md-6">
+                  <label for="ckName" class="form-label">Tên</label>
+                  <input type="text" class="form-control" id="ckName" placeholder="Nguyễn Văn A" required>
+                  <div class="invalid-feedback">Bắt buộc nhập.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="ckPhone" class="form-label">Số điện thoại</label>
+                  <input type="tel" class="form-control" id="ckPhone" placeholder="090-000-0000" pattern="[0-9\-+() ]{7,}" required>
+                  <div class="invalid-feedback">Chúng tôi sẽ nhắn tin cập nhật vào đây.</div>
+                </div>
+                <div class="col-12" id="addrGroup">
+                  <label for="ckAddr" class="form-label">Địa chỉ giao hàng</label>
+                  <input type="text" class="form-control" id="ckAddr" placeholder="Số nhà, đường, tòa nhà, Stoker Woodfired">
+                  <div class="invalid-feedback">Đồ ăn nên được giao đến đâu?</div>
+                </div>
+              </div>
+
+              <label class="form-label d-block mt-4">Thanh toán</label>
+              <div class="d-flex gap-2">
+                <input type="radio" class="btn-check" name="payment" id="payCard" checked>
+                <label class="btn btn-check-card flex-fill" for="payCard"><i class="bi bi-credit-card me-1"></i>Thẻ ngay<small>Thanh toán demo an toàn</small></label>
+                <input type="radio" class="btn-check" name="payment" id="payCash">
+                <label class="btn btn-check-card flex-fill" for="payCash"><i class="bi bi-cash-coin me-1"></i>Khi nhận hàng<small>Tiền mặt hoặc thẻ khi nhận</small></label>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="order-panel" style="position:static">
+                <h4 class="font-serif fs-6 fw-semibold mb-1" style="letter-spacing:.08em;text-transform:uppercase">Tóm Tắt</h4>
+                <div id="ckItems"></div>
+                <div id="ckTotals"></div>
+                <button type="submit" class="btn btn-terra w-100 mt-3" id="placeOrder">
+                  <span class="btn-label">Đặt Món · <span id="ckBtnTotal"></span></span>
+                  <span class="spinner-border spinner-border-sm d-none" id="ckSpinner" aria-hidden="true"></span>
+                </button>
+                <p class="text-center mb-0 mt-2" style="font-size:.72rem;opacity:.6">Thanh toán demo — không có giao dịch thật nào được thực hiện.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Pane: success -->
+      <div id="ckDonePane" class="d-none text-center p-5">
+        <div class="done-icon mb-4"><i class="bi bi-check-lg"></i></div>
+        <h3 class="font-serif fs-3 fw-semibold">Đã xác nhận đơn hàng!</h3>
+        <p class="text-body-secondary mt-2 mb-1">Đơn hàng <strong id="ckOrderNo"></strong></p>
+        <p class="text-body-secondary mb-4" id="ckEta"></p>
+        <p class="small text-body-secondary mb-4">Chúng tôi vừa nhắn tin chi tiết và cập nhật trực tiếp đến điện thoại của bạn.</p>
+        <button class="btn btn-forest" data-bs-dismiss="modal">Quay Lại Thực Đơn</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============ BLOG POST MODAL ============ -->
+<div class="modal fade" id="postModal" tabindex="-1" aria-labelledby="postTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="position-relative">
+        <img id="postImg" src="" alt="" class="tint w-100" style="height:280px;object-fit:cover">
+        <button type="button" class="drawer-close position-absolute top-0 end-0 m-3" style="background:rgba(252,249,242,.9);border:none;color:var(--forest)" data-bs-dismiss="modal" aria-label="Đóng"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="modal-body p-4 p-lg-5">
+        <span class="post-chip" id="postChip"></span>
+        <h3 class="font-serif fs-3 fw-semibold mt-3" id="postTitle"></h3>
+        <p class="post-meta mb-4" id="postMeta"></p>
+        <div id="postBody" class="text-body-secondary"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast-wrap">
+  <div id="appToast" class="toast border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex align-items-center gap-2 px-3 py-2">
+      <i class="bi bi-check2-circle fs-5"></i><span id="toastMsg"></span>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

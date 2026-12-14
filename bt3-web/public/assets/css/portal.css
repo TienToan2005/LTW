@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Cổng công khai cho khách vãng lai: danh bạ nhà cung cấp.
+   Cùng bảng màu và font với phần quản trị; bố cục một cột, đầu trang nền xanh đậm có ô tìm kiếm.
+   ========================================================================== */
+
+:root { --portal-navy: #13244a; --portal-navy-2: #1c2f5e; --portal-accent: #2b8a6e; }
+
+body.public-page { background: var(--srm-paper); display: flex; flex-direction: column; min-height: 100vh; }
+
+.skip-link { position: absolute; left: 0.75rem; top: -3rem; background: var(--srm-surface); color: var(--srm-ink); padding: 0.5rem 0.9rem; border-radius: 6px; border: 1px solid var(--srm-rule-strong); z-index: 2000; }
+.skip-link:focus { top: 0.75rem; }
+
+/* ---------- Thanh trên ---------- */
+.portal-bar { background: var(--srm-surface); border-bottom: 1px solid var(--srm-rule); position: sticky; top: 0; z-index: 30; }
+.portal-bar-inner { max-width: 1180px; margin: 0 auto; padding: 0.6rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1.25rem; flex-wrap: wrap; }
+.portal-brand { display: flex; align-items: center; gap: 0.65rem; color: var(--srm-ink); text-decoration: none; font-weight: 600; letter-spacing: -0.01em; }
+.portal-brand .brand-mark { width: 32px; height: 32px; border-radius: 6px; flex: none; background: var(--srm-blue); color: #fff; display: grid; place-items: center; font-size: 1.05rem; }
+.portal-nav { display: flex; align-items: center; gap: 0.35rem 1.25rem; flex-wrap: wrap; }
+.portal-nav > a:not(.btn) { color: var(--srm-ink); text-decoration: none; font-weight: 500; padding: 0.35rem 0; border-bottom: 2px solid transparent; }
+.portal-nav > a:not(.btn):hover { color: var(--srm-blue); }
+.portal-nav > a.active { color: var(--srm-blue-dark); border-bottom-color: var(--srm-blue); }
+@media (max-width: 575.98px) { .portal-bar-inner { padding: 0.55rem 0.9rem; } }
+
+/* ---------- Bố cục chung ---------- */
+.portal-main { flex: 1 0 auto; }
+.portal-wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+.portal-narrow { max-width: 900px; padding-top: 1.5rem; padding-bottom: 3rem; }
+@media (max-width: 575.98px) { .portal-wrap { padding: 0 0.9rem; } .portal-narrow { padding-top: 1rem; } }
+.back-link { margin: 0 0 0.8rem; font-size: 0.875rem; }
+.back-link a { text-decoration: none; color: var(--srm-muted); }
+.back-link a:hover { color: var(--srm-blue); text-decoration: underline; }
+
+/* ---------- Đầu trang: tìm kiếm ---------- */
+.portal-hero { background: var(--portal-navy); color: #fff; }
+.portal-hero-inner { max-width: 1180px; margin: 0 auto; padding: 3rem 1.25rem 2.2rem; }
+.portal-hero h1 { font-size: 2.3rem; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.8rem; color: #fff; }
+.portal-hero p { color: #b9c6e4; max-width: 56ch; margin: 0 0 1.5rem; font-size: 1rem; }
+@media (max-width: 575.98px) { .portal-hero-inner { padding: 1.9rem 0.9rem 1.5rem; } .portal-hero h1 { font-size: 1.7rem; } }
+.hero-search { display: flex; gap: 0.6rem; max-width: 640px; }
+.hero-search .input-icon { flex: 1 1 auto; }
+.hero-search .form-control { border-color: transparent; }
+.btn-search { background: var(--portal-accent); border-color: var(--portal-accent); color: #fff; font-weight: 600; padding-left: 1.6rem; padding-right: 1.6rem; }
+.btn-search:hover, .btn-search:focus-visible { background: #237358; border-color: #237358; color: #fff; }
+.hero-search :focus-visible { outline-color: #fff; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+.chip { background: transparent; color: #dbe4f7; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; padding: 0.3rem 0.95rem; font-size: 0.875rem; font-weight: 500; cursor: pointer; }
+.chip:hover { border-color: #fff; color: #fff; }
+.chip.on { background: #fff; color: var(--portal-navy); border-color: #fff; }
+.chip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ---------- Danh sách thẻ ---------- */
+.portal-section { padding: 1.6rem 0 3rem; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.9rem; }
+.section-head h2 { font-size: 1.2rem; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 1099.98px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 839.98px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 539.98px) { .cards { grid-template-columns: 1fr; } }
+.card-s { background: var(--srm-surface); border: 1px solid var(--srm-rule); border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.card-s:hover { border-color: var(--srm-rule-strong); box-shadow: 0 2px 10px rgba(28, 43, 74, 0.07); }
+.card-top { display: flex; gap: 0.7rem; align-items: center; }
+.card-top .logo-box { width: 44px; height: 44px; }
+.card-name { font-size: 0.9375rem; margin: 0; line-height: 1.3; }
+.card-name a { color: var(--srm-ink); text-decoration: none; }
+.card-name a:hover { color: var(--srm-blue); text-decoration: underline; }
+.card-code { font-size: 0.78rem; color: var(--srm-muted); }
+.card-mid { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.card-rating { white-space: nowrap; }
+.ann-cat { display: inline-block; background: var(--srm-blue-soft); color: var(--srm-blue-dark); border-radius: 4px; padding: 0.1rem 0.5rem; font-size: 0.78rem; font-weight: 500; }
+.card-contact { list-style: none; margin: 0; padding: 0; font-size: 0.8125rem; color: var(--srm-muted); display: grid; gap: 0.3rem; }
+.card-contact li { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.card-contact i { flex: none; }
+.card-s .btn { align-self: flex-start; margin-top: auto; }
+.state-box { padding: 2.6rem 1rem; text-align: center; color: var(--srm-muted); }
+.state-box .state-title { font-weight: 600; color: var(--srm-ink); margin-bottom: 0.2rem; }
+.state-wide { grid-column: 1 / -1; background: var(--srm-surface); border: 1px solid var(--srm-rule); border-radius: 8px; }
+.portal-pager { border: 0; padding-left: 0; padding-right: 0; }
+
+/* ---------- Chi tiết nhà cung cấp ---------- */
+.detail-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.detail-head h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 0.35rem; }
+.detail-sub { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; font-size: 0.875rem; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; }
+@media (max-width: 767.98px) { .detail-grid { grid-template-columns: 1fr; } .detail-head h1 { font-size: 1.3rem; } }
+.detail-box { background: var(--srm-surface); border: 1px solid var(--srm-rule); border-radius: 8px; padding: 1.1rem 1.25rem 1.25rem; }
+.detail-box h2 { font-size: 1rem; margin: 0 0 0.8rem; }
+.info-list { margin: 0; display: grid; gap: 0.8rem; }
+.info-row { display: flex; gap: 0.75rem; }
+.info-row > i { color: var(--srm-muted); margin-top: 0.15rem; }
+.info-row dt { font-size: 0.78rem; font-weight: 500; color: var(--srm-muted); }
+.info-row dd { margin: 0; overflow-wrap: anywhere; }
+.detail-rating { margin-bottom: 0.8rem; }
+.score-row { display: grid; grid-template-columns: 5.5rem 1fr 2.6rem; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; font-size: 0.875rem; }
+.score-bar { height: 8px; background: var(--srm-rule); border-radius: 4px; overflow: hidden; }
+.score-bar > span { display: block; height: 100%; background: var(--srm-star); }
+
+/* ---------- Chân trang ---------- */
+.portal-foot { border-top: 1px solid var(--srm-rule); background: var(--srm-surface); color: var(--srm-muted); font-size: 0.8125rem; }
+.portal-foot-inner { max-width: 1180px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1.5rem; }

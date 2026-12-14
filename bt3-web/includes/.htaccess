@@ -1,0 +1,8 @@
+# Mã nguồn PHP: không cho truy cập trực tiếp qua web.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

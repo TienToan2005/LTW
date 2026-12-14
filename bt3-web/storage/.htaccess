@@ -1,0 +1,8 @@
+# File hóa đơn riêng tư: chỉ tải được qua public/api/invoice.php sau khi đăng nhập.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

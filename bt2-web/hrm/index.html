@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkFlow HR — Cloud HRMS for Payroll Automation, Time & Attendance</title>
+<meta name="description" content="WorkFlow HR is the cloud HR management software that automates payroll, time & attendance, leave management and performance reviews. Start a 14-day free trial — no credit card required.">
+<meta name="keywords" content="HR management software, payroll automation software, time and attendance system, cloud HRMS, employee management system">
+<meta property="og:title" content="WorkFlow HR — Run HR, payroll & attendance from one source of truth">
+<meta property="og:description" content="Automate time tracking, payroll, leave and performance in a single cloud HRMS. Trusted by 500+ modern companies.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"WorkFlow HR","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Cloud HRMS for payroll automation, time & attendance, leave management and performance reviews.","offers":{"@type":"AggregateOffer","lowPrice":"4","highPrice":"10","priceCurrency":"USD","offerCount":"3"}}
+</script>
+<style>
+/* ============ 1. TOKENS & BASE ============ */
+:root{
+  --ink:#0D1023; --ink-2:#161A36; --ink-3:#070914;
+  --paper:#F7F5F0; --white:#FFFFFF;
+  --brand:#0B2FC7; --brand-deep:#08207F; --brand-soft:rgba(11,47,199,.08);
+  --gold:#E8A33D; --mint:#1FA97A; --red:#D6544A;
+  --line:rgba(13,16,35,.13); --line-faint:rgba(13,16,35,.055);
+  --paper-dim:rgba(247,245,240,.74);
+  --sh-lg:0 40px 80px -32px rgba(13,16,35,.28);
+  --sh-md:0 18px 44px -20px rgba(13,16,35,.22);
+  --r:16px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{font-family:'Instrument Sans',sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--brand);color:#fff}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;letter-spacing:-.02em;color:var(--ink)}
+p{color:#3A3F55}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--brand-deep)}
+:focus-visible{outline:3px solid rgba(11,47,199,.4);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;z-index:3000;background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:8px}
+.skip:focus{left:8px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.grid-bg{background-image:linear-gradient(var(--line-faint) 1px,transparent 1px),linear-gradient(90deg,var(--line-faint) 1px,transparent 1px);background-size:44px 44px}
+.grid-bg-dark{background-image:linear-gradient(rgba(247,245,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(247,245,240,.05) 1px,transparent 1px);background-size:44px 44px}
+
+/* ============ 2. SHARED PIECES ============ */
+.kicker{display:inline-flex;align-items:center;gap:.65rem;font:500 .72rem/1 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--brand)}
+.kicker .k-idx{color:var(--gold)}
+.kicker::after{content:"";width:34px;height:1px;background:var(--line)}
+.sec{padding:clamp(72px,9vw,118px) 0}
+.sec-head h2{font-size:clamp(1.9rem,3.4vw,2.9rem);font-weight:700;margin:.9rem 0 0}
+.sec-lede{max-width:560px;color:#4A4F66;margin-top:1rem}
+.hairline-top{border-top:1px solid var(--line)}
+.btn{font-family:'Instrument Sans',sans-serif;font-weight:600;border-radius:10px;padding:.78rem 1.35rem;transition:.22s;border:1.5px solid transparent;display:inline-flex;align-items:center;gap:.55rem}
+.btn-brand{background:var(--brand);color:#fff;position:relative;overflow:hidden;z-index:1}
+.btn-brand::before{content:'';position:absolute;top:0;left:-150%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:all .6s ease;transform:skewX(-20deg);z-index:-1}
+.btn-brand:hover::before{left:150%}
+.btn-brand:hover{background:var(--brand-deep);color:#fff;transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(11,47,199,.5)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:#d4922e;color:var(--ink);transform:translateY(-2px)}
+.btn .bi{transition:transform .22s}
+.btn:hover .bi-arrow-right{transform:translateX(4px)}
+/* corner-tick motif */
+.ticked{position:relative}
+.ticked::before,.ticked::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none}
+.ticked::before{top:-1px;left:-1px;border-top:2px solid var(--brand);border-left:2px solid var(--brand)}
+.ticked::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--brand);border-right:2px solid var(--brand)}
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+/* toasts */
+#toastWrap{position:fixed;top:86px;right:18px;z-index:2100;display:flex;flex-direction:column;gap:10px}
+.toastx{display:flex;align-items:center;gap:.6rem;background:var(--ink);color:var(--paper);padding:.75rem 1rem;border-radius:12px;border-left:3px solid var(--brand);font-size:.9rem;max-width:340px;box-shadow:var(--sh-md);opacity:0;transform:translateX(24px);transition:.3s}
+.toastx.show{opacity:1;transform:none}
+.toastx .bi{color:var(--gold);font-size:1.05rem;flex:none}
+
+/* ============ 3. NAVBAR ============ */
+.site-nav{background:rgba(247,245,240,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:.25s;padding:.65rem 0}
+.site-nav.scrolled{background:rgba(247,245,240,.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 4px 30px rgba(13,16,35,.05);border-bottom:1px solid rgba(255,255,255,.5)}
+.brandmark{display:flex;align-items:center;gap:.6rem;font-family:'Sora';font-weight:700;font-size:1.12rem;color:var(--ink)}
+.brandmark:hover{color:var(--ink)}
+.brandmark svg{flex:none}
+.site-nav .nav-link{font-weight:500;color:#3A3F55;font-size:.95rem;padding:.5rem .85rem!important;border-radius:8px}
+.site-nav .nav-link:hover,.site-nav .nav-link.active{color:var(--brand)}
+.nav-cta{display:flex;gap:.6rem;align-items:center}
+.nav-cta .btn{padding:.5rem 1.05rem;font-size:.92rem}
+
+/* ============ 4. HERO ============ */
+.hero{padding:clamp(120px,15vh,170px) 0 0;position:relative}
+.hero h1{font-size:clamp(2.15rem,4.9vw,3.9rem);font-weight:800;line-height:1.08;max-width:820px;margin:1.2rem auto 0}
+.hl{position:relative;white-space:nowrap;color:var(--brand)}
+.hl svg{position:absolute;left:0;bottom:-.14em;width:100%;height:.3em;overflow:visible}
+.hl path{stroke:var(--gold);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:340;animation:drawline 1s .9s ease forwards}
+@keyframes drawline{to{stroke-dashoffset:0}}
+.hero-sub{max-width:640px;margin:1.4rem auto 0;font-size:1.08rem;color:#4A4F66}
+.hero-cta{display:flex;gap:.8rem;justify-content:center;margin-top:2.1rem;flex-wrap:wrap}
+.play-ic{width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem}
+.hero-trust{display:flex;gap:1.6rem;justify-content:center;flex-wrap:wrap;margin-top:1.6rem;font:500 .74rem 'IBM Plex Mono',monospace;letter-spacing:.06em;color:#5A5F76}
+.hero-trust span{display:inline-flex;align-items:center;gap:.45rem}
+.hero-trust .bi{color:var(--mint)}
+/* mock scaling trick: everything inside uses em */
+.mock-frame{position:relative;max-width:1020px;margin:clamp(2.4rem,5vw,4rem) auto 0;container-type:inline-size;container-name:mock}
+.mock-frame::before{content:"";position:absolute;inset:26px -22px -22px 22px;border:1px solid rgba(11,47,199,.22);border-radius:20px;z-index:0}
+.mock{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-lg);overflow:hidden;font-size:clamp(8.6px,1.03vw,12.4px)}
+.mock-chrome{display:flex;align-items:center;gap:.55em;padding:.85em 1.3em;border-bottom:1px solid var(--line-faint)}
+.cdot{width:.75em;height:.75em;border-radius:50%}
+.cdot.r{background:#F2635A}.cdot.y{background:#F5BE4F}.cdot.g{background:#54C284}
+.mock-url{margin:0 auto;display:flex;align-items:center;gap:.5em;background:var(--paper);border:1px solid var(--line-faint);border-radius:99px;padding:.35em 1.2em;font:400 .95em 'IBM Plex Mono',monospace;color:#6A6F85}
+.mock-body{display:flex}
+.mock-side{width:4.8em;border-right:1px solid var(--line-faint);padding:1.2em .8em;display:flex;flex-direction:column;align-items:center;gap:1.5em;background:#FBFAF7}
+.mside-logo{width:2.4em;height:2.4em;border-radius:.7em;background:var(--brand);display:flex;align-items:center;justify-content:center}
+.mside-logo svg{width:1.5em;height:1.5em}
+.mock-side nav{display:flex;flex-direction:column;gap:.7em}
+.mock-side nav span{width:2.6em;height:2.6em;border-radius:.7em;display:flex;align-items:center;justify-content:center;color:#8A8FA5;font-size:1.05em}
+.mock-side nav span.on{background:var(--brand-soft);color:var(--brand)}
+.mside-ava{margin-top:auto;width:2.4em;height:2.4em;border-radius:50%;background:var(--gold);color:var(--ink);font:600 .95em 'Sora';display:flex;align-items:center;justify-content:center}
+.mock-main{flex:1;padding:1.5em 1.6em;min-width:0}
+.m-top{display:flex;justify-content:space-between;align-items:center;gap:1em;flex-wrap:wrap}
+.m-greet{font:700 1.5em 'Sora';letter-spacing:-.02em}
+.m-date{font:400 .95em 'IBM Plex Mono',monospace;color:#7A7F94;margin-top:.25em}
+.mock-top-r{display:flex;align-items:center;gap:.8em}
+.m-search{display:flex;align-items:center;gap:.5em;background:var(--paper);border:1px solid var(--line-faint);border-radius:99px;padding:.5em 1em;color:#9A9FB2;font-size:.95em;min-width:14em}
+.m-bell{position:relative;width:2.6em;height:2.6em;border:1px solid var(--line);border-radius:.7em;display:flex;align-items:center;justify-content:center;background:#fff;cursor:pointer}
+.bdot{position:absolute;top:.45em;right:.45em;width:.55em;height:.55em;border-radius:50%;background:var(--red);border:1px solid #fff}
+.m-cta{background:var(--brand);color:#fff;border:none;border-radius:.7em;padding:.65em 1.2em;font:600 .95em 'Instrument Sans';cursor:pointer}
+.m-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1em;margin:1.4em 0}
+.m-kpi{border:1px solid var(--line-faint);border-radius:1em;padding:1.1em 1.2em;background:#FDFCFA}
+.m-kpi .lab{font:500 .78em 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#8A8FA5;text-transform:uppercase}
+.m-kpi .val{font:700 1.7em 'Sora';margin-top:.3em;letter-spacing:-.02em}
+.m-kpi .sub{font-size:.85em;margin-top:.15em}
+.sub.up{color:var(--mint)}.sub.gold{color:var(--gold)}
+.m-grid{display:grid;grid-template-columns:1.35fr 1fr;grid-template-areas:"chart pay" "feed leave";gap:1em}
+.m-card{border:1px solid var(--line-faint);border-radius:1em;padding:1.2em;background:#fff}
+.m-card h5{font:600 .98em 'Sora';margin:0}
+.m-card .mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:1em}
+.m-chart{grid-area:chart}.m-pay{grid-area:pay}.m-feed{grid-area:feed}.m-leave{grid-area:leave}
+.live{display:flex;align-items:center;gap:.4em;font:500 .78em 'IBM Plex Mono',monospace;color:var(--mint)}
+.live i{width:.6em;height:.6em;border-radius:50%;background:var(--mint);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.legend{display:flex;gap:1em;font-size:.82em;color:#7A7F94}
+.legend b{display:inline-block;width:.7em;height:.7em;border-radius:.2em;margin-right:.35em;vertical-align:middle}
+.m-chart svg{width:100%;height:auto;display:block}
+.chart-line{stroke-dasharray:900;stroke-dashoffset:900}
+.mock.on .chart-line{animation:draw 1.7s .5s cubic-bezier(.4,0,.2,1) forwards}
+.chart-area{opacity:0;transition:opacity 1s 1.4s}
+.mock.on .chart-area{opacity:1}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pay-step{display:flex;align-items:center;gap:.7em;padding:.55em 0;border-bottom:1px dashed var(--line-faint);font-size:.95em}
+.pay-step:last-of-type{border-bottom:none}
+.pay-step .bi{flex:none}
+.ps-ok{color:var(--mint)}.ps-wait{color:var(--gold)}
+.pay-prog{height:.6em;background:var(--paper);border-radius:99px;margin-top:1em;overflow:hidden}
+.pay-prog i{display:block;height:100%;width:78%;background:var(--brand);border-radius:99px}
+.pay-note{font:400 .82em 'IBM Plex Mono',monospace;color:#8A8FA5;margin-top:.5em}
+.m-feed ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55em}
+.m-feed li{display:flex;align-items:center;gap:.6em;font-size:.9em;color:#3A3F55;overflow:hidden}
+.m-feed li.fnew{animation:feedin .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes feedin{from{opacity:0;transform:translateY(-8px)}}
+.fdot{width:.55em;height:.55em;border-radius:50%;background:var(--c,var(--brand));flex:none}
+.f-t{font:400 .82em 'IBM Plex Mono',monospace;color:#9A9FB2;flex:none}
+.leave-row{display:flex;justify-content:space-between;align-items:center;gap:.7em;padding:.55em 0;border-bottom:1px dashed var(--line-faint);font-size:.92em}
+.leave-row:last-child{border:none}
+.mini-approve{border:1px solid var(--brand);background:var(--brand-soft);color:var(--brand);font:600 .82em 'Instrument Sans';border-radius:.6em;padding:.35em .8em;cursor:pointer;transition:.2s}
+.mini-approve:hover{background:var(--brand);color:#fff}
+.mini-approve.done{border-color:var(--mint);background:rgba(31,169,122,.12);color:var(--mint);cursor:default}
+.leave-who b{display:block;font-weight:600}
+.leave-who span{font-size:.85em;color:#8A8FA5}
+/* floating chips */
+.chipx{position:absolute;z-index:2;display:flex;align-items:center;gap:.55rem;background:#fff;border:1px solid var(--line);border-radius:99px;padding:.6rem 1.05rem;font-size:.82rem;font-weight:600;box-shadow:var(--sh-md);animation:floaty 6s ease-in-out infinite}
+.chipx .bi{color:var(--mint)}
+.chipx .pulse-dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--mint);animation:pulse 1.6s infinite}
+.chip-a{top:-16px;right:-18px}
+.chip-b{bottom:-16px;left:-24px;animation-delay:-3s}
+@keyframes floaty{50%{transform:translateY(-9px)}}
+/* trusted logos */
+.trusted{margin-top:clamp(3.5rem,6vw,5.5rem);padding:2.6rem 0 3rem;border-top:1px solid var(--line)}
+.trusted p{text-align:center;font:500 .72rem 'IBM Plex Mono',monospace;letter-spacing:.22em;color:#8A8FA5;margin-bottom:1.8rem}
+.logo-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2.4rem 3.2rem}
+.wordmark{display:inline-flex;align-items:center;gap:.55rem;color:var(--ink);opacity:.5;filter:grayscale(1);transition:.25s;font-weight:600}
+.wordmark:hover{opacity:.95;filter:none}
+.wm-caps{font-family:'IBM Plex Mono',monospace;font-size:.92rem;letter-spacing:.2em;font-weight:500}
+.wm-sans{font-family:'Sora';font-size:1.05rem;font-weight:700}
+.wm-ital{font-style:italic;font-size:1.08rem}
+.wm-mid{font-size:1.02rem;letter-spacing:.08em}
+.wordmark svg{flex:none}
+
+/* ============ 5. FEATURES (tabs) ============ */
+.f-tab{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:14px;padding:1.1rem 1.15rem;position:relative;transition:.22s;overflow:hidden}
+.f-tab+.f-tab{margin-top:.55rem}
+.f-tab .f-ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:1.15rem;color:var(--ink);background:#fff;transition:.22s}
+.f-tab h3{font-size:1.02rem;font-weight:600;margin:0}
+.f-tab p{font-size:.86rem;margin:.2rem 0 0;color:#6A6F85}
+.f-tab .f-n{font:500 .72rem 'IBM Plex Mono',monospace;color:#9A9FB2}
+.f-tab:hover{border-color:var(--line);background:#fff}
+.f-tab.active{border-color:var(--line);background:#fff;box-shadow:var(--sh-md)}
+.f-tab.active .f-ic{background:var(--brand);border-color:var(--brand);color:#fff}
+.f-tab.active::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--brand)}
+.f-prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:transparent}
+.f-prog i{display:block;height:100%;width:0;background:var(--gold)}
+.f-panel{display:none}
+.f-panel.active{display:block;animation:panelin .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes panelin{from{opacity:0;transform:translateY(14px)}}
+.panel-window{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-md);overflow:hidden}
+.panel-chrome{display:flex;align-items:center;gap:.55rem;padding:.75rem 1.1rem;border-bottom:1px solid var(--line-faint);background:#FBFAF7}
+.panel-chrome .mock-url{margin-left:auto;font-size:.78rem;padding:.3em 1em}
+.panel-body{padding:1.5rem;min-height:430px}
+.att-chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.stat-chip{display:inline-flex;align-items:center;gap:.4rem;font:500 .72rem 'IBM Plex Mono',monospace;padding:.4rem .75rem;border-radius:99px;border:1px solid var(--line);color:#4A4F66;background:#FBFAF7}
+.stat-chip .bi{color:var(--mint)}
+.att-table{width:100%;border-collapse:collapse;margin-top:1.1rem;font-size:.88rem}
+.att-table th{font:500 .68rem 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#9A9FB2;text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line)}
+.att-table td{padding:.72rem .6rem;border-bottom:1px solid var(--line-faint);font-family:'IBM Plex Mono',monospace;font-size:.82rem}
+.att-table td:first-child{font-family:'Instrument Sans';font-weight:600;font-size:.9rem}
+.tag{display:inline-block;font:600 .68rem 'Instrument Sans';padding:.28rem .6rem;border-radius:99px}
+.tag.ok{background:rgba(31,169,122,.13);color:var(--mint)}
+.tag.ot{background:rgba(232,163,61,.16);color:#A66F14}
+.tag.late{background:rgba(214,84,74,.13);color:var(--red)}
+.tag.gps{background:var(--brand-soft);color:var(--brand)}
+.att-bars{display:flex;align-items:flex-end;gap:.55rem;height:64px;margin-top:1.3rem}
+.att-bars i{flex:1;background:var(--brand-soft);border-top:3px solid var(--brand);border-radius:4px 4px 0 0}
+.att-bars i.flag{border-top-color:var(--gold);background:rgba(232,163,61,.15)}
+.att-foot{display:flex;justify-content:space-between;align-items:center;margin-top:.6rem;font:400 .74rem 'IBM Plex Mono',monospace;color:#9A9FB2}
+.linky{background:none;border:none;padding:0;font:600 .78rem 'IBM Plex Mono',monospace;color:var(--gold);cursor:pointer}
+.linky:hover{text-decoration:underline}
+.pay-big{display:flex;justify-content:space-between;align-items:baseline;padding:.8rem 0;border-bottom:1px dashed var(--line)}
+.pay-big .pl{font-size:.92rem;color:#4A4F66}
+.pay-big .pv{font-family:'IBM Plex Mono';font-weight:500}
+.pay-big.net{border-bottom:none}
+.pay-big.net .pl{font-weight:600;color:var(--ink)}
+.pay-big.net .pv{font-family:'Sora';font-weight:700;font-size:1.5rem;color:var(--brand)}
+.pay-split{display:flex;gap:1.5rem;align-items:center;margin-top:1.4rem;flex-wrap:wrap}
+.donut-leg{font-size:.84rem;color:#4A4F66}
+.donut-leg li{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem;list-style:none}
+.donut-leg b{display:inline-block;width:.7em;height:.7em;border-radius:.2em}
+.tax-note{margin-top:1.3rem;font:400 .76rem 'IBM Plex Mono',monospace;color:#8A8FA5;display:flex;align-items:center;gap:.5rem}
+.tax-note .bi{color:var(--mint)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem}
+.cal .cw{text-align:center;font:500 .64rem 'IBM Plex Mono',monospace;color:#9A9FB2;padding:.3rem 0}
+.cal .cd{aspect-ratio:1.25;display:flex;align-items:center;justify-content:center;font:400 .78rem 'IBM Plex Mono',monospace;border-radius:.5rem;color:#4A4F56;border:1px solid transparent}
+.cal .cd.we{color:#B4B8C8}
+.cal .cd.vac{background:rgba(232,163,61,.2);border-color:var(--gold);color:#8A5D10;font-weight:500}
+.cal .cd.rem{background:var(--brand-soft);border-color:var(--brand);color:var(--brand);font-weight:500}
+.cal .cd.pend{border:1.5px dashed var(--gold);color:#A66F14}
+.cal-leg{display:flex;gap:1rem;flex-wrap:wrap;font:400 .72rem 'IBM Plex Mono',monospace;color:#7A7F94;margin-top:.9rem}
+.cal-leg b{display:inline-block;width:.7em;height:.7em;border-radius:.2em;margin-right:.35rem}
+.req-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.8rem 0;border-bottom:1px dashed var(--line-faint)}
+.req-row:last-of-type{border:none}
+.req-row.gone{opacity:.35;pointer-events:none}
+.req-who b{display:block;font-size:.92rem}
+.req-who span{font-size:.8rem;color:#8A8FA5}
+.req-btns{display:flex;gap:.45rem;flex:none}
+.rbtn{border-radius:.6rem;font:600 .78rem 'Instrument Sans';padding:.4rem .85rem;cursor:pointer;transition:.2s;border:1px solid}
+.rbtn.ok{border-color:var(--mint);color:var(--mint);background:rgba(31,169,122,.08)}
+.rbtn.ok:hover{background:var(--mint);color:#fff}
+.rbtn.no{border-color:var(--line);color:#7A7F94;background:transparent}
+.rbtn.no:hover{border-color:var(--red);color:var(--red)}
+.rbtn.done{border-color:var(--mint);background:rgba(31,169,122,.14);color:var(--mint);cursor:default}
+.self-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:1.4rem}
+.profile-card{border:1px solid var(--line-faint);border-radius:1rem;padding:1.3rem;background:#FDFCFA;text-align:center}
+.ava-big{width:58px;height:58px;border-radius:50%;background:var(--brand);color:#fff;font:700 1.25rem 'Sora';display:flex;align-items:center;justify-content:center;margin:0 auto .7rem}
+.profile-card h4{font-size:1.05rem;margin:0}
+.profile-card .pc-sub{font-size:.82rem;color:#8A8FA5;margin:.15rem 0 1rem}
+.ring-wrap{position:relative;width:92px;margin:.4rem auto}
+.ring-wrap svg{width:100%;height:auto;transform:rotate(-90deg)}
+.ring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 1.05rem 'Sora'}
+.pc-note{font:400 .74rem 'IBM Plex Mono',monospace;color:#8A8FA5;margin-top:.7rem}
+.self-check{list-style:none;padding:0;margin:0 0 1rem}
+.self-check li{padding:.55rem 0;border-bottom:1px dashed var(--line-faint)}
+.self-check label{display:flex;align-items:center;gap:.65rem;font-size:.9rem;cursor:pointer;margin:0}
+.self-check input{width:1.05rem;height:1.05rem;accent-color:var(--brand);cursor:pointer}
+.self-check input:checked+span{text-decoration:line-through;color:#9A9FB2}
+.slip-row{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line-faint);border-radius:.8rem;padding:.75rem .9rem;background:#FBFAF7}
+.slip-row .sn{font-size:.88rem;font-weight:600}
+.slip-row .sd{font:400 .74rem 'IBM Plex Mono',monospace;color:#9A9FB2}
+.slip-dl{border:1px solid var(--brand);color:var(--brand);background:transparent;border-radius:.6rem;padding:.4rem .7rem;font-size:.85rem;cursor:pointer;transition:.2s}
+.slip-dl:hover{background:var(--brand);color:#fff}
+.self-done{display:none;margin-top:.8rem;font:500 .76rem 'IBM Plex Mono',monospace;color:var(--mint)}
+/* how it works */
+.how-num{font:700 clamp(3rem,5vw,4.4rem)/1 'IBM Plex Mono',monospace;color:transparent;-webkit-text-stroke:1.5px rgba(11,47,199,.4)}
+.how-txt h3{font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:700;margin:.6rem 0 .9rem}
+.how-txt .ticks{list-style:none;padding:0;margin:1.1rem 0 1.4rem}
+.how-txt .ticks li{display:flex;gap:.6rem;padding:.3rem 0;font-size:.95rem;color:#3A3F55}
+.how-txt .ticks .bi{color:var(--mint);margin-top:.15rem}
+.vig{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.8rem;box-shadow:var(--sh-md)}
+.vig-label{font:500 .7rem 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#9A9FB2;margin-bottom:1.2rem;display:flex;justify-content:space-between}
+.hb-row{margin-bottom:1.1rem}
+.hb-lab{display:flex;justify-content:space-between;font-size:.82rem;color:#4A4F66;margin-bottom:.4rem}
+.hb-lab b{font-family:'IBM Plex Mono';font-weight:500}
+.hb-track{height:14px;border-radius:99px;background:var(--paper);border:1px solid var(--line-faint);overflow:hidden}
+.hb-fill{display:block;height:100%;width:0;border-radius:99px;transition:width 1.3s cubic-bezier(.2,.7,.2,1) .35s}
+.hb-fill.before{background:#C9CCD8}
+.hb-fill.after{background:var(--brand)}
+.in .hb-fill.before{width:96%}
+.in .hb-fill.after{width:7%}
+.hb-delta{font-family:'Sora';font-weight:800;font-size:2.1rem;color:var(--brand);margin-top:1.2rem}
+.hb-delta small{font:500 .72rem 'IBM Plex Mono',monospace;color:#9A9FB2;display:block;letter-spacing:.12em;margin-top:.2rem}
+.audit{font-family:'IBM Plex Mono',monospace;font-size:.8rem;background:var(--ink);color:var(--paper);border-radius:var(--r);padding:1.8rem;box-shadow:var(--sh-md)}
+.audit .vig-label{color:rgba(247,245,240,.55)}
+.audit-line{display:flex;gap:.8rem;padding:.5rem 0;border-bottom:1px dashed rgba(247,245,240,.14);color:var(--paper-dim)}
+.audit-line .at{color:rgba(247,245,240,.4);flex:none}
+.audit-line .bi{color:var(--mint)}
+.audit-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem}
+.audit-tags span{font-size:.68rem;letter-spacing:.1em;border:1px solid rgba(247,245,240,.25);border-radius:99px;padding:.3rem .7rem;color:var(--paper-dim)}
+.phone{width:250px;margin:0 auto;background:#fff;border:1.5px solid var(--ink);border-radius:28px;padding:1rem .9rem 1.2rem;box-shadow:var(--sh-md)}
+.phone-notch{width:80px;height:5px;border-radius:99px;background:var(--ink);margin:0 auto .9rem;opacity:.85}
+.notif{border:1px solid var(--line-faint);border-radius:14px;padding:.8rem .9rem;margin-bottom:.6rem;box-shadow:0 6px 16px -10px rgba(13,16,35,.25);font-size:.82rem}
+.notif b{display:block;font-size:.86rem}
+.notif .bi{color:var(--mint);margin-right:.3rem}
+.notif .nt{font:400 .66rem 'IBM Plex Mono',monospace;color:#9A9FB2;float:right}
+.enps{text-align:center;font-family:'Sora';font-weight:800;font-size:1.5rem;color:var(--mint);margin-top:1rem}
+.enps small{display:block;font:500 .68rem 'IBM Plex Mono',monospace;color:#9A9FB2;letter-spacing:.12em}
+
+/* ============ 6. STATS BAND ============ */
+.stats-band{background:var(--ink);color:var(--paper);padding:0;position:relative;overflow:hidden}
+.marquee{border-bottom:1px solid rgba(247,245,240,.1);padding:.8rem 0;overflow:hidden;white-space:nowrap}
+.mq-track{display:inline-flex;gap:2.6rem;align-items:center;animation:mq 30s linear infinite;font:500 .72rem 'IBM Plex Mono',monospace;letter-spacing:.18em;color:var(--paper-dim)}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tick-sep{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex:none}
+.stats-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr 1.1fr;padding:clamp(3rem,6vw,4.5rem) 0}
+.stat-cell{padding:0 2.2rem;border-left:1px solid rgba(247,245,240,.14)}
+.stat-cell:first-child{border-left:none;padding-left:0}
+.stat-cell .snum{font:800 clamp(2.4rem,4.6vw,3.9rem)/1 'Sora';letter-spacing:-.03em;color:var(--paper)}
+.stat-cell .snum .sfix{color:var(--gold)}
+.stat-cell .slab{font:500 .72rem 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(247,245,240,.55);margin-top:.8rem;line-height:1.7}
+
+/* ============ 7. ROI ============ */
+.roi-lab{display:flex;justify-content:space-between;align-items:center;margin:1.7rem 0 .7rem}
+.roi-lab label{font-weight:600;font-size:.95rem}
+.roi-val{font:500 .85rem 'IBM Plex Mono',monospace;background:#fff;border:1px solid var(--line);border-radius:99px;padding:.3rem .8rem}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:4px;border-radius:99px;background:linear-gradient(var(--brand),var(--brand)) 0/var(--p,50%) 100% no-repeat,#DDD9CF;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--brand);border:3px solid #fff;box-shadow:0 2px 8px rgba(11,47,199,.45);cursor:grab}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--brand);border:3px solid #fff;box-shadow:0 2px 8px rgba(11,47,199,.45);cursor:grab}
+.roi-out{background:var(--ink);color:var(--paper);border-radius:var(--r);padding:2.2rem;box-shadow:var(--sh-md)}
+.roi-out .ro-lab{font:500 .7rem 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(247,245,240,.55)}
+.roi-big{font:800 clamp(2.4rem,4vw,3.4rem)/1.05 'Sora';color:var(--gold);margin:.6rem 0 1.2rem;letter-spacing:-.02em}
+.pop{animation:pop .3s ease}
+@keyframes pop{40%{transform:scale(1.045)}}
+.roi-sub{display:flex;gap:2rem;flex-wrap:wrap;padding:1.1rem 0;border-top:1px solid rgba(247,245,240,.14)}
+.roi-sub div b{display:block;font-family:'Sora';font-size:1.25rem;color:var(--paper)}
+.roi-sub div span{font:400 .72rem 'IBM Plex Mono',monospace;color:rgba(247,245,240,.55);letter-spacing:.08em}
+.roi-note{font-size:.82rem;color:rgba(247,245,240,.6);margin-top:1rem}
+
+/* ============ 8. INTEGRATIONS ============ */
+.int-stage{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-md);padding:clamp(1rem,3vw,2.5rem)}
+.int-svg{width:100%;height:auto;display:block}
+.int-link{fill:none;stroke:rgba(13,16,35,.28);stroke-width:1.3;stroke-dasharray:3 7;stroke-linecap:round;animation:dashmove 1.4s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-10}}
+.int-link.hot{stroke:var(--brand);stroke-width:1.8;stroke-dasharray:3 5;animation-duration:.6s}
+.int-node{cursor:pointer}
+.int-node .int-c{fill:#fff;stroke:var(--line);stroke-width:1.3;transition:.25s}
+.int-node .int-l{font:600 13px 'Sora';fill:var(--ink);text-anchor:middle;transition:.25s}
+.int-node .int-n{font:500 10.5px 'IBM Plex Mono',monospace;fill:#7A7F94;text-anchor:middle;letter-spacing:.05em}
+.int-node.hot .int-c{stroke:var(--brand);stroke-width:1.8}
+.int-node.hot .int-l{fill:var(--brand)}
+.hub-ring{fill:none;stroke:rgba(11,47,199,.35);stroke-dasharray:2 7;animation:spin 46s linear infinite;transform-origin:440px 260px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hub-core{fill:var(--ink)}
+.hub-t{font:700 13px 'Sora';fill:var(--paper);text-anchor:middle}
+#intCaption{text-align:center;font:500 .82rem 'IBM Plex Mono',monospace;color:#4A4F66;margin-top:1.2rem;min-height:1.6rem;transition:opacity .18s}
+.int-dot{stroke:#fff;stroke-width:1.5}
+.dot-mint{fill:var(--mint)}.dot-gold{fill:var(--gold)}.dot-blue{fill:var(--brand)}.dot-ink{fill:var(--ink)}
+.int-pills{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.int-pill{display:flex;align-items:center;gap:.7rem;border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;background:#fff;font-weight:600;font-size:.9rem}
+.int-pill .ip-mono{width:34px;height:34px;border-radius:10px;background:var(--paper);border:1px solid var(--line-faint);display:flex;align-items:center;justify-content:center;font:600 .8rem 'Sora';flex:none}
+
+/* ============ 9. TESTIMONIALS ============ */
+.t-feat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.6rem,3vw,2.6rem);box-shadow:var(--sh-md);height:100%;display:flex;flex-direction:column;transition:transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease !important}
+.t-feat:hover{transform:translateY(-10px) scale(1.02) !important;box-shadow:0 30px 60px -15px rgba(13,16,35,.25) !important}
+.qmark{color:var(--gold);font-size:2.6rem;line-height:1}
+.t-quote{font-family:'Sora';font-weight:500;font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.45;letter-spacing:-.01em;margin:1rem 0 1.6rem}
+.t-person{display:flex;align-items:center;gap:.9rem;margin-top:auto}
+.ava{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 .95rem 'Sora';flex:none}
+.ava.b{background:var(--brand);color:#fff}.ava.g{background:var(--gold);color:var(--ink)}.ava.m{background:var(--mint);color:#fff}
+.t-person b{display:block;font-size:.98rem}
+.t-person span{font-size:.84rem;color:#7A7F94}
+.t-co{margin-left:auto;font:500 .78rem 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#9A9FB2;text-align:right}
+.t-results{display:flex;gap:0;margin-top:1.6rem;border-top:1px solid var(--line)}
+.t-results div{flex:1;padding:1rem 1rem 0 0}
+.t-results div+div{border-left:1px solid var(--line);padding-left:1.1rem}
+.t-results b{display:block;font-family:'Sora';font-weight:700;font-size:1.15rem;color:var(--brand)}
+.t-results span{font-size:.76rem;color:#7A7F94;line-height:1.4;display:block;margin-top:.2rem}
+.t-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;height:100%}
+.t-card .t-quote{font-family:'Instrument Sans';font-weight:400;font-size:1rem;margin:.6rem 0 1.2rem;color:#2A2E44}
+.t-metric{display:inline-flex;align-items:center;gap:.45rem;font:500 .74rem 'IBM Plex Mono',monospace;background:rgba(31,169,122,.1);color:var(--mint);border-radius:99px;padding:.4rem .85rem;margin-top:.9rem}
+
+/* ============ 10. PRICING ============ */
+.bill-toggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:.3rem;gap:.2rem}
+.bt-btn{border:none;background:transparent;border-radius:99px;padding:.55rem 1.25rem;font:600 .9rem 'Instrument Sans';color:#4A4F66;cursor:pointer;transition:.25s;display:flex;align-items:center;gap:.5rem}
+.bt-btn.active{background:var(--ink);color:var(--paper)}
+.bt-save{font:500 .64rem 'IBM Plex Mono',monospace;background:rgba(232,163,61,.22);color:#A66F14;border-radius:99px;padding:.2rem .5rem}
+.bt-btn.active .bt-save{background:var(--gold);color:var(--ink)}
+.price-num{font:800 3.2rem/1 'Sora';letter-spacing:-.03em;transition:.16s;display:inline-block}
+.price-num.swap{opacity:0;transform:translateY(8px)}
+.price-cur{font:600 1.2rem 'Sora';vertical-align:.9rem}
+.bill-note{font:400 .72rem 'IBM Plex Mono',monospace;color:#9A9FB2}
+.p-card, .blog-feat, .blog-sm {transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease !important;}
+.p-card:hover, .blog-feat:hover, .blog-sm:hover {transform: translateY(-10px) scale(1.02) !important;box-shadow: 0 30px 60px -15px rgba(13, 16, 35, 0.25) !important;}
+.p-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:2rem 1.8rem;height:100%;position:relative}
+.p-card.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.p-card.dark h3,.p-card.dark .price-wrap{color:var(--paper)}
+.p-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);font:600 .66rem 'IBM Plex Mono',monospace;letter-spacing:.14em;border-radius:99px;padding:.35rem .9rem;white-space:nowrap}
+.p-card h3{font-size:1.15rem;font-weight:700}
+.p-desc{font-size:.88rem;color:#6A6F85;margin:.4rem 0 1.4rem;min-height:2.6em}
+.p-card.dark .p-desc{color:rgba(247,245,240,.65)}
+.p-feats{list-style:none;padding:0;margin:1.4rem 0 1.7rem}
+.p-feats li{display:flex;gap:.6rem;padding:.42rem 0;font-size:.92rem;color:#3A3F55}
+.p-card.dark .p-feats li{color:rgba(247,245,240,.85)}
+.p-feats .bi{color:var(--mint);margin-top:.15rem;flex:none}
+.p-card .btn{width:100%;justify-content:center}
+.p-foot{text-align:center;font:400 .78rem 'IBM Plex Mono',monospace;color:#8A8FA5;margin-top:2.2rem}
+
+/* ============ 11. RESOURCES ============ */
+.blog-feat{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-md);height:100%;display:flex;flex-direction:column;cursor:pointer}
+.blog-cover{background:var(--ink);padding:1.8rem;position:relative;overflow:hidden}
+.blog-cover svg{width:100%;height:auto;display:block}
+.blog-body{padding:1.6rem 1.8rem 1.8rem;display:flex;flex-direction:column;flex:1}
+.b-tag{font:500 .66rem 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--brand)}
+.b-meta{font:400 .68rem 'IBM Plex Mono',monospace;color:#9A9FB2}
+.blog-feat h3{font-size:1.35rem;font-weight:700;margin:.7rem 0 .6rem}
+.blog-feat p{font-size:.92rem;color:#4A4F66}
+.read-link{margin-top:auto;font-weight:600;font-size:.92rem;display:inline-flex;align-items:center;gap:.45rem}
+.read-link .bi{transition:transform .2s}
+.blog-feat:hover .read-link .bi{transform:translateX(4px)}
+.blog-sm{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;cursor:pointer;height:100%}
+.blog-sm .bc-mini{flex:none;width:118px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line-faint)}
+.blog-sm .blog-body{padding:1.3rem 1.4rem}
+.blog-sm h3{font-size:1.02rem;font-weight:600;margin:.5rem 0 .4rem}
+
+/* ============ 12. FAQ ============ */
+.faq-list .accordion-item{background:#fff;border:1px solid var(--line);border-radius:14px!important;margin-bottom:.75rem;overflow:hidden}
+.accordion-button{font-family:'Sora';font-weight:600;font-size:1.02rem;color:var(--ink);padding:1.25rem 1.4rem;box-shadow:none!important;background:#fff}
+.accordion-button:not(.collapsed){color:var(--brand);background:#fff}
+.accordion-button::after{background-image:none;content:"+";font-family:'IBM Plex Mono';font-weight:400;font-size:1.4rem;color:var(--brand);display:flex;align-items:center;justify-content:center;width:1.4rem;height:1.4rem;line-height:1;transform:none;transition:.25s}
+.accordion-button:not(.collapsed)::after{content:"−";transform:none}
+.accordion-body{padding:.2rem 1.4rem 1.4rem;color:#4A4F66;font-size:.95rem;max-width:760px}
+
+/* ============ 13. FINAL CTA & FOOTER ============ */
+.cta-band{background:var(--ink);color:var(--paper);border-radius:22px;padding:clamp(2.8rem,6vw,4.5rem) clamp(1.4rem,5vw,4rem);position:relative}
+.cta-band h2{color:var(--paper);font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:700;max-width:640px}
+.cta-band .grid-bg-dark{position:absolute;inset:0;border-radius:22px;pointer-events:none}
+.cta-form{display:flex;gap:.7rem;max-width:560px;margin-top:2rem;flex-wrap:wrap}
+.cta-form .form-control{flex:1;min-width:240px;background:rgba(247,245,240,.07);border:1px solid rgba(247,245,240,.25);color:var(--paper);border-radius:10px;padding:.85rem 1.1rem}
+.cta-form .form-control::placeholder{color:rgba(247,245,240,.45)}
+.cta-form .form-control:focus{background:rgba(247,245,240,.1);border-color:var(--gold);box-shadow:none;color:var(--paper)}
+.cta-err{display:none;color:#F0908A;font-size:.85rem;margin-top:.6rem}
+.cta-done{display:none;margin-top:2rem;border:1px solid rgba(31,169,122,.5);background:rgba(31,169,122,.1);border-radius:12px;padding:1.2rem 1.4rem;max-width:560px}
+.cta-done .bi{color:var(--mint);font-size:1.3rem;margin-right:.5rem}
+.cta-alt{margin-top:1.4rem;font-size:.92rem;color:rgba(247,245,240,.6)}
+.cta-alt button{background:none;border:none;color:var(--gold);font-weight:600;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cta-fine{font:400 .7rem 'IBM Plex Mono',monospace;color:rgba(247,245,240,.4);margin-top:1.2rem;letter-spacing:.08em}
+footer{background:var(--ink-3);color:var(--paper);padding:4.5rem 0 2rem;border-top:1px solid rgba(247,245,240,.08)}
+footer h6{font:600 .72rem 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(247,245,240,.5);text-transform:uppercase;margin-bottom:1.2rem}
+.f-links{list-style:none;padding:0;margin:0}
+.f-links li{margin-bottom:.65rem}
+.f-links a,.f-links button{color:rgba(247,245,240,.75);font-size:.92rem;background:none;border:none;padding:0;text-align:left;cursor:pointer;transition:.2s}
+.f-links a:hover,.f-links button:hover{color:var(--gold)}
+.f-brand p{color:rgba(247,245,240,.6);font-size:.92rem;max-width:300px;margin-top:1rem}
+.soc{display:flex;gap:.6rem;margin-top:1.4rem}
+.soc a{width:38px;height:38px;border:1px solid rgba(247,245,240,.25);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--paper);transition:.2s}
+.soc a:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+.f-bottom{border-top:1px solid rgba(247,245,240,.1);margin-top:3rem;padding-top:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font:400 .76rem 'IBM Plex Mono',monospace;color:rgba(247,245,240,.45)}
+.status-dot{display:inline-flex;align-items:center;gap:.5rem}
+.status-dot i{width:.55rem;height:.55rem;border-radius:50%;background:var(--mint);animation:pulse 1.8s infinite}
+
+/* ============ 14. CHAT WIDGET ============ */
+.chat-btn{position:fixed;right:22px;bottom:22px;z-index:1900;width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--paper);border:none;font-size:1.4rem;box-shadow:var(--sh-md);cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center}
+.chat-btn:hover{transform:translateY(-3px);background:var(--brand)}
+.chat-btn .cb-dot{position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:2.5px solid var(--paper)}
+.chat-panel{position:fixed;right:22px;bottom:92px;z-index:1900;width:min(350px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-lg);overflow:hidden;opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;transition:.3s cubic-bezier(.2,.7,.2,1)}
+.chat-panel.open{opacity:1;transform:none;pointer-events:auto}
+.chat-head{background:var(--ink);color:var(--paper);padding:1rem 1.1rem;display:flex;align-items:center;gap:.75rem}
+.chat-ava{width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--ink);font:700 .9rem 'Sora';display:flex;align-items:center;justify-content:center;flex:none}
+.chat-head b{display:block;font-size:.95rem}
+.chat-head span{font:400 .7rem 'IBM Plex Mono',monospace;color:rgba(247,245,240,.6)}
+.chat-head button{margin-left:auto;background:none;border:none;color:var(--paper);font-size:1.1rem;cursor:pointer;opacity:.7}
+.chat-head button:hover{opacity:1}
+.chat-msgs{height:280px;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem;background:#FBFAF7}
+.cmsg{max-width:82%;padding:.65rem .9rem;border-radius:14px;font-size:.88rem;line-height:1.45}
+.cmsg.bot{background:#fff;border:1px solid var(--line-faint);border-bottom-left-radius:4px;align-self:flex-start}
+.cmsg.me{background:var(--brand);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.cmsg .c-act{display:inline-block;margin-top:.45rem;font:600 .78rem 'Instrument Sans';color:var(--brand);background:none;border:none;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.typing{display:inline-flex;gap:4px;padding:.75rem .9rem}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9A9FB2;animation:tp 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes tp{40%{transform:translateY(-4px);opacity:.5}}
+.chat-chips{display:flex;gap:.4rem;padding:.6rem .9rem 0;flex-wrap:wrap}
+.chat-chip{font:500 .74rem 'Instrument Sans';border:1px solid var(--line);background:#fff;border-radius:99px;padding:.35rem .75rem;cursor:pointer;transition:.2s}
+.chat-chip:hover{border-color:var(--brand);color:var(--brand)}
+.chat-in{display:flex;gap:.5rem;padding:.8rem .9rem .9rem}
+.chat-in input{flex:1;border:1px solid var(--line);border-radius:10px;padding:.6rem .85rem;font-size:.88rem}
+.chat-in input:focus{outline:none;border-color:var(--brand)}
+.chat-in button{background:var(--brand);color:#fff;border:none;border-radius:10px;width:42px;flex:none;font-size:1rem}
+
+/* ============ 15. VIDEO PLAYER ============ */
+.v-player{background:var(--ink);border-radius:14px;overflow:hidden;position:relative;aspect-ratio:16/9.6}
+.v-slide{position:absolute;inset:0;padding:clamp(1.4rem,4vw,3rem);color:var(--paper);display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(12px);transition:.5s;pointer-events:none}
+.v-slide.active{opacity:1;transform:none}
+.v-idx{font:500 .74rem 'IBM Plex Mono',monospace;letter-spacing:.2em;color:var(--gold)}
+.v-slide h4{color:var(--paper);font-size:clamp(1.2rem,2.6vw,1.9rem);font-weight:700;margin:.7rem 0 .6rem}
+.v-slide p{color:rgba(247,245,240,.7);max-width:420px;margin:0;font-size:.95rem}
+.v-poster{position:absolute;inset:0;background:rgba(7,9,20,.55);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.9rem;z-index:3;transition:.3s}
+.v-poster.hide{opacity:0;pointer-events:none}
+.v-play{width:76px;height:76px;border-radius:50%;background:var(--gold);border:none;color:var(--ink);font-size:1.7rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.25s;padding-left:5px}
+.v-play:hover{transform:scale(1.08)}
+.v-poster span{font:500 .74rem 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--paper)}
+.v-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:.9rem;padding:.8rem 1.1rem;background:rgba(7,9,20,.75);z-index:4}
+.v-bar button{background:none;border:none;color:var(--paper);font-size:1.05rem;cursor:pointer}
+.v-track{flex:1;height:4px;background:rgba(247,245,240,.2);border-radius:99px;overflow:hidden;cursor:pointer}
+.v-track i{display:block;height:100%;width:0;background:var(--gold)}
+.v-dots{display:flex;gap:.4rem}
+.v-dots b{width:7px;height:7px;border-radius:50%;background:rgba(247,245,240,.3);cursor:pointer;transition:.2s}
+.v-dots b.on{background:var(--gold);transform:scale(1.25)}
+.v-time{font:400 .72rem 'IBM Plex Mono',monospace;color:rgba(247,245,240,.7)}
+/* slide graphics */
+.vg{margin-top:1.4rem;display:flex;gap:.5rem;align-items:center;height:46px}
+.vg i{width:34px;height:34px;border-radius:10px;background:rgba(247,245,240,.12);border:1px solid rgba(247,245,240,.25);animation:vgp 2.4s infinite}
+.vg i:nth-child(2){animation-delay:.15s}.vg i:nth-child(3){animation-delay:.3s}.vg i:nth-child(4){animation-delay:.45s}.vg i:nth-child(5){animation-delay:.6s}.vg i:nth-child(6){animation-delay:.75s}
+@keyframes vgp{0%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-6px);opacity:1}}
+.vg-line{flex:1;height:3px;background:rgba(247,245,240,.25);position:relative;border-radius:99px;overflow:hidden}
+.vg-line::after{content:"";position:absolute;inset:0;background:var(--gold);transform:translateX(-100%);animation:vgl 3s ease infinite}
+@keyframes vgl{60%,100%{transform:translateX(0)}}
+.vg-check{display:inline-flex;align-items:center;gap:.45rem;font:500 .78rem 'IBM Plex Mono',monospace;color:var(--mint);border:1px solid rgba(31,169,122,.4);border-radius:99px;padding:.4rem .9rem;margin-right:.5rem;animation:vgp 2.4s infinite}
+.vg-check:nth-of-type(2){animation-delay:.3s}
+
+/* ============ 16. RESPONSIVE ============ */
+@container mock (max-width:600px){
+  .mock-side{display:none}
+  .m-kpis{grid-template-columns:1fr 1fr}
+  .m-grid{grid-template-columns:1fr;grid-template-areas:"chart" "pay" "leave"}
+  .m-feed{display:none}
+  .m-search{display:none}
+}
+@media (max-width:991.98px){
+  .chipx{display:none}
+  .mock-frame::before{display:none}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:2.4rem 0}
+  .stat-cell:nth-child(odd){border-left:none;padding-left:0}
+  .f-tab p{display:none}
+  .f-tabs-wrap{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.6rem;margin-bottom:1.2rem}
+  .f-tab{min-width:210px}
+  .f-tab+.f-tab{margin-top:0}
+}
+@media (max-width:767.98px){
+  .int-diagram{display:none!important}
+  .t-results{flex-direction:column}
+  .t-results div+div{border-left:none;padding-left:0;border-top:1px solid var(--line);margin-top:.4rem}
+  .self-grid{grid-template-columns:1fr}
+  .pay-split{justify-content:center}
+}
+@media (max-width:420px){ .hl{white-space:normal} .hl svg{display:none} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navMain" data-bs-root-margin="-90px 0px -70%" tabindex="0">
+
+<div id="scroll-progress" style="position:fixed;top:0;left:0;height:4px;background:var(--brand);z-index:9999;width:0%;transition:width 0.1s ease;border-radius:0 2px 2px 0;"></div>
+
+<a class="skip" href="#main">Skip to content</a>
+<div id="toastWrap" aria-live="polite"></div>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg fixed-top site-nav" id="navMain" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand brandmark" href="#home" aria-label="WorkFlow HR home">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <rect width="34" height="34" rx="9" fill="#0B2FC7"/>
+        <path d="M7 17h5l3-7 5 14 3-7h4" stroke="#F7F5F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      WorkFlow&nbsp;HR
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse" aria-controls="navCollapse" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navCollapse">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#solutions">Solutions</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#resources">Resources</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <button class="btn btn-ghost" data-bs-toggle="modal" data-bs-target="#modalLogin">Login</button>
+        <button class="btn btn-brand" data-bs-toggle="modal" data-bs-target="#modalDemo">Book Demo <i class="bi bi-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<header class="hero grid-bg" id="home">
+  <div class="container text-center position-relative">
+    <span class="kicker justify-content-center"><span class="k-idx">Cloud HRMS</span> Payroll · Time &amp; Attendance · People Ops</span>
+    <h1 class="reveal in">Run HR, payroll and attendance from <span class="hl">one source of truth<svg viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10 C70 4 180 3 316 7"/></svg></span>.</h1>
+    <p class="hero-sub reveal in" style="--d:.1s">WorkFlow HR unifies time tracking, payroll automation, leave management and performance reviews in a single platform — saving your people team 11+ admin hours a week, and keeping you compliant across 14 countries by default.</p>
+    <div class="hero-cta reveal in" style="--d:.2s">
+      <a href="#contact" class="btn btn-brand btn-lg" id="heroTrial">Start 14-Day Free Trial <i class="bi bi-arrow-right"></i></a>
+      <button class="btn btn-ghost btn-lg" data-bs-toggle="modal" data-bs-target="#modalVideo"><span class="play-ic"><i class="bi bi-play-fill"></i></span> Watch the tour</button>
+    </div>
+    <div class="hero-trust reveal in" style="--d:.3s">
+      <span><i class="bi bi-credit-card-2-off"></i> NO CREDIT CARD REQUIRED</span>
+      <span><i class="bi bi-lightning-charge"></i> MEDIAN GO-LIVE: 14 DAYS</span>
+      <span><i class="bi bi-shield-check"></i> SOC 2 TYPE II CERTIFIED</span>
+    </div>
+
+    <!-- Interactive dashboard mockup -->
+    <div class="mock-frame reveal in" style="--d:.35s">
+      <div class="chipx chip-a"><span class="pulse-dot"></span> Biometric sync · 4 devices</div>
+      <div class="chipx chip-b"><i class="bi bi-check2-circle"></i> Payroll approved — 214 employees</div>
+      <div class="mock" id="heroMock" role="img" aria-label="Preview of the WorkFlow HR dashboard">
+        <div class="mock-chrome">
+          <span class="cdot r"></span><span class="cdot y"></span><span class="cdot g"></span>
+          <div class="mock-url"><i class="bi bi-lock-fill"></i> app.workflowhr.com/dashboard</div>
+        </div>
+        <div class="mock-body">
+          <aside class="mock-side" aria-hidden="true">
+            <div class="mside-logo"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h4l2.5-6 4 12 2.5-6h3" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <nav>
+              <span class="on"><i class="bi bi-grid-1x2"></i></span>
+              <span><i class="bi bi-people"></i></span>
+              <span><i class="bi bi-clock-history"></i></span>
+              <span><i class="bi bi-cash-stack"></i></span>
+              <span><i class="bi bi-calendar2-check"></i></span>
+            </nav>
+            <div class="mside-ava">AO</div>
+          </aside>
+          <div class="mock-main">
+            <div class="m-top">
+              <div>
+                <div class="m-greet">Good morning, Amara</div>
+                <div class="m-date">THU, 12 MAR 2026 · PAYDAY IN 3 DAYS</div>
+              </div>
+              <div class="mock-top-r">
+                <div class="m-search"><i class="bi bi-search"></i> Search people, docs, runs…</div>
+                <div class="m-bell" id="mockBell" title="Notifications"><i class="bi bi-bell"></i><span class="bdot"></span></div>
+                <button class="m-cta" id="mockRun">Run payroll</button>
+              </div>
+            </div>
+            <div class="m-kpis">
+              <div class="m-kpi"><div class="lab">Headcount</div><div class="val">248</div><div class="sub up">+6 this month</div></div>
+              <div class="m-kpi"><div class="lab">Present today</div><div class="val">231</div><div class="sub">of 244 scheduled</div></div>
+              <div class="m-kpi"><div class="lab">Pending approvals</div><div class="val">9</div><div class="sub gold">4 leave · 5 expenses</div></div>
+              <div class="m-kpi"><div class="lab">Est. payroll</div><div class="val">$412.9K</div><div class="sub">Run #114 · draft</div></div>
+            </div>
+            <div class="m-grid">
+              <div class="m-card m-chart">
+                <div class="mhead">
+                  <h5>Attendance this week</h5>
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="legend"><span><b style="background:var(--brand)"></b>Worked</span><span><b style="background:#C9CCD8"></b>Scheduled</span></div>
+                    <span class="live"><i></i>LIVE</span>
+                  </div>
+                </div>
+                <svg viewBox="0 0 560 178" aria-hidden="true">
+                  <line x1="40" y1="50" x2="530" y2="50" stroke="rgba(13,16,35,.07)"/>
+                  <line x1="40" y1="90" x2="530" y2="90" stroke="rgba(13,16,35,.07)"/>
+                  <line x1="40" y1="130" x2="530" y2="130" stroke="rgba(13,16,35,.07)"/>
+                  <path class="chart-area" d="M40,55 C70,50 90,44 120,45 C150,46 170,66 200,65 C230,64 250,42 280,40 C310,38 330,52 360,50 C390,48 410,90 440,95 C470,100 490,118 520,120 L520,150 L40,150 Z" fill="rgba(11,47,199,.08)"/>
+                  <path d="M40,50 L120,40 L200,60 L280,35 L360,45 L440,90 L520,115" fill="none" stroke="#C9CCD8" stroke-width="1.6" stroke-dasharray="4 5"/>
+                  <path class="chart-line" d="M40,55 C70,50 90,44 120,45 C150,46 170,66 200,65 C230,64 250,42 280,40 C310,38 330,52 360,50 C390,48 410,90 440,95 C470,100 490,118 520,120" fill="none" stroke="#0B2FC7" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle cx="280" cy="40" r="4" fill="#0B2FC7" stroke="#fff" stroke-width="2"/>
+                  <g font-family="IBM Plex Mono" font-size="9" fill="#9A9FB2" text-anchor="middle">
+                    <text x="40" y="168">MON</text><text x="120" y="168">TUE</text><text x="200" y="168">WED</text><text x="280" y="168">THU</text><text x="360" y="168">FRI</text><text x="440" y="168">SAT</text><text x="520" y="168">SUN</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="m-card m-pay">
+                <div class="mhead"><h5>Payroll run #114</h5><span class="tag ot">DRAFT</span></div>
+                <div class="pay-step"><i class="bi bi-check-circle-fill ps-ok"></i> Timesheets locked — 248/248</div>
+                <div class="pay-step"><i class="bi bi-check-circle-fill ps-ok"></i> Gross-to-net calculated</div>
+                <div class="pay-step"><i class="bi bi-check-circle-fill ps-ok"></i> Taxes &amp; deductions computed</div>
+                <div class="pay-step"><i class="bi bi-hourglass-split ps-wait"></i> Manager approvals — 2 waiting</div>
+                <div class="pay-prog"><i></i></div>
+                <div class="pay-note">78% complete · auto-submits in 2 days</div>
+              </div>
+              <div class="m-card m-feed">
+                <div class="mhead"><h5>Today's activity</h5></div>
+                <ul id="liveFeed"></ul>
+              </div>
+              <div class="m-card m-leave">
+                <div class="mhead"><h5>Time-off requests</h5></div>
+                <div class="leave-row">
+                  <div class="leave-who"><b>M. Chen</b><span>Vacation · Mar 18–19 · 2d</span></div>
+                  <button class="mini-approve">Approve</button>
+                </div>
+                <div class="leave-row">
+                  <div class="leave-who"><b>J. Alvarez</b><b style="display:none"></b><span>Remote · Mar 24 · 1d</span></div>
+                  <button class="mini-approve">Approve</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trusted by -->
+    <div class="trusted">
+      <p>TRUSTED BY 500+ MODERN COMPANIES ACROSS 23 COUNTRIES</p>
+      <div class="logo-row" aria-label="Customer logos">
+        <span class="wordmark"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l7 13H1z" fill="#0D1023"/></svg><span class="wm-caps">NORTHWIND</span></span>
+        <span class="wordmark"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="#0D1023" stroke-width="2.4"/><circle cx="8" cy="8" r="2.6" fill="#0D1023"/></svg><span class="wm-sans">Helix&nbsp;Labs</span></span>
+        <span class="wordmark"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 2v6a5 5 0 0 0 10 0V2" fill="none" stroke="#0D1023" stroke-width="2.4" stroke-linecap="round"/></svg><span class="wm-ital">Brewline &amp; Co</span></span>
+        <span class="wordmark"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" transform="rotate(45 8 8)" fill="#0D1023"/></svg><span class="wm-caps">ATLAS&nbsp;FREIGHT</span></span>
+        <span class="wordmark"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 14L14 2M14 2h-6M14 2v6" stroke="#0D1023" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span class="wm-sans">Quill&nbsp;&amp;&nbsp;Page</span></span>
+        <span class="wordmark"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="#0D1023" stroke-width="2"/><path d="M8 4v8M4 8h8" stroke="#0D1023" stroke-width="2"/></svg><span class="wm-mid">MERIDIAN&nbsp;HEALTH</span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= FEATURES ================= -->
+<section class="sec hairline-top" id="features">
+  <div class="container">
+    <div class="row align-items-end g-4 mb-5">
+      <div class="col-lg-7 reveal">
+        <span class="kicker"><span class="k-idx">01</span> Platform</span>
+        <h2>Everything HR runs on, in one place</h2>
+      </div>
+      <div class="col-lg-5 reveal" style="--d:.1s">
+        <p class="sec-lede" style="margin-top:0">Four core modules, one employee record. Change something once — it updates everywhere: timesheets, payroll, accruals and the org chart.</p>
+      </div>
+    </div>
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-5 f-tabs-wrap flex-lg-column reveal">
+        <button class="f-tab active" data-panel="att" role="tab" aria-selected="true">
+          <span class="f-ic"><i class="bi bi-clock-history"></i></span>
+          <span><h3>Time &amp; Attendance</h3><p>Biometric, GPS and web clock-ins matched to shifts automatically.</p></span>
+          <span class="f-n">/01</span>
+          <span class="f-prog"><i></i></span>
+        </button>
+        <button class="f-tab" data-panel="pay" role="tab" aria-selected="false">
+          <span class="f-ic"><i class="bi bi-cash-coin"></i></span>
+          <span><h3>Automated Payroll &amp; Taxes</h3><p>Gross-to-net, filings and payslips — on schedule, every cycle.</p></span>
+          <span class="f-n">/02</span>
+          <span class="f-prog"><i></i></span>
+        </button>
+        <button class="f-tab" data-panel="leave" role="tab" aria-selected="false">
+          <span class="f-ic"><i class="bi bi-calendar2-check"></i></span>
+          <span><h3>Leave &amp; Time-Off</h3><p>Accrual policies that match your contracts, approvals that route themselves.</p></span>
+          <span class="f-n">/03</span>
+          <span class="f-prog"><i></i></span>
+        </button>
+        <button class="f-tab" data-panel="self" role="tab" aria-selected="false">
+          <span class="f-ic"><i class="bi bi-person-badge"></i></span>
+          <span><h3>Employee Self-Service</h3><p>Payslips, balances and documents — without a single ticket.</p></span>
+          <span class="f-n">/04</span>
+          <span class="f-prog"><i></i></span>
+        </button>
+      </div>
+      <div class="col-lg-7 reveal" style="--d:.12s">
+        <div class="panel-window">
+          <div class="panel-chrome">
+            <span class="cdot r"></span><span class="cdot y"></span><span class="cdot g"></span>
+            <div class="mock-url" id="panelUrl"><i class="bi bi-lock-fill"></i> app.workflowhr.com/attendance</div>
+          </div>
+          <div class="panel-body">
+
+            <!-- Panel: Attendance -->
+            <div class="f-panel active" id="panel-att">
+              <div class="d-flex justify-content-between flex-wrap gap-2 align-items-center">
+                <h3 style="font-size:1.15rem;font-weight:700">Week 11 — Attendance</h3>
+                <div class="att-chips">
+                  <span class="stat-chip"><i class="bi bi-fingerprint"></i> BIOMETRIC · 12 DEVICES</span>
+                  <span class="stat-chip"><i class="bi bi-geo-alt"></i> GPS · ENABLED</span>
+                </div>
+              </div>
+              <table class="att-table">
+                <thead><tr><th>Employee</th><th>Shift</th><th>In</th><th>Out</th><th>Hours</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>S. Nakamura</td><td>09:00–17:30</td><td>08:58</td><td>17:32</td><td>8h 34m</td><td><span class="tag ok">On time</span></td></tr>
+                  <tr><td>J. Alvarez</td><td>08:00–16:30</td><td>07:54</td><td>16:47</td><td>8h 53m</td><td><span class="tag ot">OT +17m</span></td></tr>
+                  <tr><td>K. Adeyemi</td><td>Field crew</td><td>06:12</td><td>14:38</td><td>8h 26m</td><td><span class="tag gps">Geo ✓</span></td></tr>
+                  <tr><td>R. O'Connell</td><td>08:00–16:30</td><td>08:23</td><td>—</td><td>—</td><td><span class="tag late">Late 23m</span></td></tr>
+                </tbody>
+              </table>
+              <div class="att-bars" aria-hidden="true">
+                <i style="height:88%"></i><i style="height:94%"></i><i style="height:100%"></i><i style="height:92%"></i><i style="height:96%"></i><i class="flag" style="height:38%"></i><i style="height:4%"></i>
+              </div>
+              <div class="att-foot"><span>WEEKLY HOURS · TEAM 14</span><button class="linky" id="geoAlert">2 GEO-FENCE ALERTS →</button></div>
+            </div>
+
+            <!-- Panel: Payroll -->
+            <div class="f-panel" id="panel-pay">
+              <div class="d-flex justify-content-between flex-wrap gap-2 align-items-center">
+                <h3 style="font-size:1.15rem;font-weight:700">Run #114 — March 2026 · 248 employees</h3>
+                <span class="tag ot">DRAFT</span>
+              </div>
+              <div class="pay-big"><span class="pl">Gross pay</span><span class="pv">$486,120</span></div>
+              <div class="pay-big"><span class="pl">Withholding &amp; contributions</span><span class="pv" style="color:var(--red)">−$41,900</span></div>
+              <div class="pay-big"><span class="pl">Benefits &amp; pension</span><span class="pv" style="color:var(--red)">−$31,340</span></div>
+              <div class="pay-big net"><span class="pl">Net pay</span><span class="pv">$412,880</span></div>
+              <div class="pay-split">
+                <svg width="120" height="120" viewBox="0 0 90 90" aria-hidden="true">
+                  <circle cx="45" cy="45" r="34" fill="none" stroke="#EDEBE4" stroke-width="11"/>
+                  <circle cx="45" cy="45" r="34" fill="none" stroke="#0B2FC7" stroke-width="11" stroke-dasharray="181.5 213.6" transform="rotate(-90 45 45)" stroke-linecap="butt"/>
+                  <circle cx="45" cy="45" r="34" fill="none" stroke="#E8A33D" stroke-width="11" stroke-dasharray="21.5 213.6" transform="rotate(165 45 45)"/>
+                  <circle cx="45" cy="45" r="34" fill="none" stroke="#1FA97A" stroke-width="11" stroke-dasharray="10.6 213.6" transform="rotate(201 45 45)"/>
+                  <text x="45" y="49" text-anchor="middle" font-family="Sora" font-weight="700" font-size="12" fill="#0D1023">$413K</text>
+                </svg>
+                <ul class="donut-leg">
+                  <li><b style="background:var(--brand)"></b> Net pay — 85%</li>
+                  <li><b style="background:var(--gold)"></b> Withholding — 10%</li>
+                  <li><b style="background:var(--mint)"></b> Pension &amp; health — 5%</li>
+                </ul>
+              </div>
+              <div class="tax-note"><i class="bi bi-check-circle-fill"></i> TAX TABLES US · UK · DE — AUTO-UPDATED 04 MAR &nbsp;·&nbsp; FILINGS SCHEDULED IN 3 JURISDICTIONS</div>
+              <button class="btn btn-brand mt-3" id="submitRun"><i class="bi bi-send"></i> Submit run for approval</button>
+            </div>
+
+            <!-- Panel: Leave -->
+            <div class="f-panel" id="panel-leave">
+              <div class="d-flex justify-content-between flex-wrap gap-2 align-items-center mb-3">
+                <h3 style="font-size:1.15rem;font-weight:700;margin:0">March 2026</h3>
+                <span class="stat-chip">BALANCES · PTO 12.5 · SICK 6 · REMOTE 4</span>
+              </div>
+              <div class="cal" id="leaveCal" aria-hidden="true"></div>
+              <div class="cal-leg">
+                <span><b style="background:rgba(232,163,61,.5);border:1px solid var(--gold)"></b>VACATION</span>
+                <span><b style="background:var(--brand-soft);border:1px solid var(--brand)"></b>REMOTE</span>
+                <span><b style="border:1.5px dashed var(--gold)"></b>PENDING</span>
+              </div>
+              <div class="req-row mt-2">
+                <div class="req-who"><b>M. Chen — Vacation, Mar 18–19 (2d)</b><span>Requested Mar 8 · Approver: A. Okafor</span></div>
+                <div class="req-btns"><button class="rbtn ok req-a">Approve</button><button class="rbtn no req-d">Decline</button></div>
+              </div>
+              <div class="req-row">
+                <div class="req-who"><b>T. Bishara — Remote, Mar 24 (1d)</b><span>Requested Mar 10 · Auto-rule: no conflicts</span></div>
+                <div class="req-btns"><button class="rbtn ok req-a">Approve</button><button class="rbtn no req-d">Decline</button></div>
+              </div>
+            </div>
+
+            <!-- Panel: Self-service -->
+            <div class="f-panel" id="panel-self">
+              <h3 style="font-size:1.15rem;font-weight:700" class="mb-3">My workspace</h3>
+              <div class="self-grid">
+                <div class="profile-card">
+                  <div class="ava-big">MN</div>
+                  <h4>Marta Nowak</h4>
+                  <div class="pc-sub">Operations · Wrocław, PL</div>
+                  <div class="ring-wrap">
+                    <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#EDEBE4" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="#1FA97A" stroke-width="7" stroke-dasharray="111 163.4" stroke-linecap="round"/></svg>
+                    <span class="ring-num">68%</span>
+                  </div>
+                  <div class="pc-note">PTO USED · 8 OF 12.5 DAYS</div>
+                </div>
+                <div>
+                  <ul class="self-check">
+                    <li><label><input type="checkbox" checked><span>Upload signed contract</span></label></li>
+                    <li><label><input type="checkbox"><span>Set emergency contact</span></label></li>
+                    <li><label><input type="checkbox"><span>Review February payslip</span></label></li>
+                  </ul>
+                  <div class="slip-row">
+                    <div><div class="sn">Payslip — February 2026</div><div class="sd">NET $3,214.80 · PUBLISHED 27 FEB</div></div>
+                    <button class="slip-dl" id="slipDl" title="Download demo payslip"><i class="bi bi-download"></i></button>
+                  </div>
+                  <div class="self-done" id="selfDone">ALL SET — YOUR ONBOARDING IS 100% COMPLETE</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="sec hairline-top" id="solutions" style="background:#fff">
+  <div class="container">
+    <div class="mb-5 reveal">
+      <span class="kicker"><span class="k-idx">02</span> Why teams switch</span>
+      <h2 style="max-width:620px">Built to remove work, not add a new system to maintain</h2>
+    </div>
+
+    <div class="row align-items-center g-5 mb-5 pb-4">
+      <div class="col-lg-6 how-txt reveal">
+        <div class="how-num">01</div>
+        <h3>Reclaim the admin hours</h3>
+        <p>Payroll that used to be a two-day, three-spreadsheet ritual becomes a 40-minute review. Timesheets flow into gross-to-net automatically, and every number traces back to a clock-in.</p>
+        <ul class="ticks">
+          <li><i class="bi bi-check-circle-fill"></i> One-click runs across every entity you operate</li>
+          <li><i class="bi bi-check-circle-fill"></i> Overtime, retro-pay and off-cycles handled without spreadsheets</li>
+          <li><i class="bi bi-check-circle-fill"></i> Payslips published and receipts archived automatically</li>
+        </ul>
+        <a href="#pricing" class="fw-semibold">Explore payroll automation <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="col-lg-6 reveal" style="--d:.12s">
+        <div class="vig reveal in">
+          <div class="vig-label"><span>PAYROLL RUN — BEFORE / AFTER</span><span>N=1,100 TEAMS</span></div>
+          <div class="hb-row"><div class="hb-lab"><span>Before WorkFlow HR</span><b>2 DAYS 4 HRS</b></div><div class="hb-track"><i class="hb-fill before"></i></div></div>
+          <div class="hb-row"><div class="hb-lab"><span>With WorkFlow HR</span><b>38 MIN</b></div><div class="hb-track"><i class="hb-fill after"></i></div></div>
+          <div class="hb-delta">−94% <small>MEDIAN PROCESSING TIME, FIRST 90 DAYS</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row align-items-center g-5 mb-5 pb-4 flex-lg-row-reverse">
+      <div class="col-lg-6 how-txt reveal">
+        <div class="how-num">02</div>
+        <h3>Compliance that keeps pace for you</h3>
+        <p>Tax tables for 14 countries update automatically the day they change. Every action is written to a tamper-proof audit log, and deadlines raise their hand before they're missed.</p>
+        <ul class="ticks">
+          <li><i class="bi bi-check-circle-fill"></i> Automatic statutory updates — filing rules included</li>
+          <li><i class="bi bi-check-circle-fill"></i> Immutable audit trail, exportable in one click</li>
+          <li><i class="bi bi-check-circle-fill"></i> EU / US data residency options, GDPR-ready</li>
+        </ul>
+        <a href="#faq" class="fw-semibold">Read the security FAQ <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="col-lg-6 reveal" style="--d:.12s">
+        <div class="audit ticked">
+          <div class="vig-label"><span>AUDIT LOG — RUN #114</span><span>SEALED</span></div>
+          <div class="audit-line"><span class="at">09:12:04</span><i class="bi bi-check-circle-fill"></i> tax-table update — 2026/27 applied (3 jurisdictions)</div>
+          <div class="audit-line"><span class="at">09:12:07</span><i class="bi bi-check-circle-fill"></i> 248 payslips generated · checksum verified</div>
+          <div class="audit-line"><span class="at">09:12:09</span><i class="bi bi-check-circle-fill"></i> filings queued — HMRC · IRS · BZSt</div>
+          <div class="audit-line"><span class="at">09:12:11</span><i class="bi bi-check-circle-fill"></i> log sealed — hash 8f3a…c41d</div>
+          <div class="audit-tags"><span>GDPR</span><span>SOC 2 II</span><span>ISO 27001</span><span>WPS</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 how-txt reveal">
+        <div class="how-num">03</div>
+        <h3>An HR team employees actually like</h3>
+        <p>Self-service handles the 90% of requests that shouldn't need a ticket. People check balances, swap shifts and download payslips on their phones — and HR gets its week back.</p>
+        <ul class="ticks">
+          <li><i class="bi bi-check-circle-fill"></i> Mobile clock-in, shift swaps and leave in three taps</li>
+          <li><i class="bi bi-check-circle-fill"></i> Instant notifications — approvals land where people are</li>
+          <li><i class="bi bi-check-circle-fill"></i> Performance reviews that don't require a form in triplicate</li>
+        </ul>
+        <a href="#features" class="fw-semibold">See the self-service portal <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="col-lg-6 reveal" style="--d:.12s">
+        <div class="phone ticked">
+          <div class="phone-notch"></div>
+          <div class="notif"><span class="nt">09:41</span><b><i class="bi bi-check-circle-fill"></i>Leave approved</b>Have fun, Marta — balance updated to 12.5 days.</div>
+          <div class="notif"><span class="nt">08:55</span><b><i class="bi bi-cash-coin" style="color:var(--brand);margin-right:.3rem"></i>Payslip ready</b>February 2026 — tap to view.</div>
+          <div class="notif"><span class="nt">08:12</span><b><i class="bi bi-arrow-left-right" style="color:var(--gold);margin-right:.3rem"></i>Shift swap approved</b>Saturday cover with Jonas — confirmed.</div>
+          <div class="enps">+32 eNPS<small>AVG. LIFT WITHIN 6 MONTHS OF ROLLOUT</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats-band grid-bg-dark" aria-label="Impact statistics">
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track" id="mqTrack"></div>
+  </div>
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-cell reveal"><div class="snum"><span class="sfix">$</span><span class="count" data-count="1.4">0</span><span class="sfix">B+</span></div><div class="slab">Payroll processed annually</div></div>
+      <div class="stat-cell reveal" style="--d:.08s"><div class="snum"><span class="count" data-count="11">0</span><span class="sfix">h</span></div><div class="slab">Saved per admin, weekly</div></div>
+      <div class="stat-cell reveal" style="--d:.16s"><div class="snum"><span class="count" data-count="380">0</span><span class="sfix">K+</span></div><div class="slab">Active employees managed</div></div>
+      <div class="stat-cell reveal" style="--d:.24s"><div class="snum"><span class="count" data-count="98">0</span><span class="sfix">%</span></div><div class="slab">Customer retention, 2025</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROI ================= -->
+<section class="sec hairline-top" id="roi">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 reveal">
+        <span class="kicker"><span class="k-idx">03</span> ROI calculator</span>
+        <h2>Do the math before the demo</h2>
+        <p class="sec-lede">Move the sliders to match your team. This is what HR automation typically gives back at your size — we'll model your exact numbers live on a call.</p>
+        <div class="roi-lab"><label for="roiEmp">Company size</label><span class="roi-val" id="roiEmpVal">120 employees</span></div>
+        <input type="range" id="roiEmp" min="10" max="2000" step="10" value="120">
+        <div class="roi-lab"><label for="roiHrs">Manual HR admin per employee</label><span class="roi-val" id="roiHrsVal">2.0 hrs / month</span></div>
+        <input type="range" id="roiHrs" min="0.5" max="8" step="0.5" value="2">
+        <div class="roi-lab"><label for="roiCost">Fully-loaded hourly cost</label><span class="roi-val" id="roiCostVal">$35 / hr</span></div>
+        <input type="range" id="roiCost" min="10" max="120" step="5" value="35">
+      </div>
+      <div class="col-lg-6 reveal" style="--d:.12s">
+        <div class="roi-out ticked">
+          <div class="ro-lab">ESTIMATED ANNUAL SAVINGS</div>
+          <div class="roi-big" id="roiSave">$70,560</div>
+          <div class="roi-sub">
+            <div><b id="roiHours">2,016</b><span>HOURS RECLAIMED / YEAR</span></div>
+            <div><b id="roiFte">1.1</b><span>FTE OF ADMIN WORK</span></div>
+            <div><b>90 DAYS</b><span>MEDIAN PAYBACK PERIOD</span></div>
+          </div>
+          <p class="roi-note">Assumes a 70% automation rate — the average our customers report after their first quarter. Your mileage will almost certainly vary, which is the point of the demo.</p>
+          <button class="btn btn-gold mt-2" id="roiCta">Model it with our team <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INTEGRATIONS ================= -->
+<section class="sec hairline-top" id="ecosystem" style="background:#fff">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="kicker justify-content-center"><span class="k-idx">04</span> Ecosystem</span>
+      <h2>Plays nicely with the stack you already run</h2>
+      <p class="sec-lede mx-auto">40+ native integrations with two-way sync, plus an open API and Zapier for everything else. Hover a tool to see how it connects.</p>
+    </div>
+
+    <div class="int-diagram reveal">
+      <div class="int-stage ticked">
+        <svg class="int-svg" viewBox="0 0 880 520" role="img" aria-label="Integration diagram: WorkFlow HR connected to Slack, Microsoft Teams, QuickBooks, Xero, Google Workspace, Okta, Zapier and biometric devices">
+          <circle class="hub-ring" cx="440" cy="260" r="78"/>
+          <path class="int-link" d="M506,260 Q624,238 742,260"/>
+          <path class="int-link" d="M500,296 Q563,355 646,381"/>
+          <path class="int-link" d="M440,330 Q462,376 440,422"/>
+          <path class="int-link" d="M380,296 Q317,355 234,381"/>
+          <path class="int-link" d="M374,260 Q256,282 138,260"/>
+          <path class="int-link" d="M380,224 Q317,165 234,139"/>
+          <path class="int-link" d="M440,190 Q418,144 440,98"/>
+          <path class="int-link" d="M500,224 Q563,165 646,139"/>
+          <g class="int-hub">
+            <circle class="hub-core" cx="440" cy="260" r="60"/>
+            <path d="M418 252h7l4-10 8 22 4-10h6" stroke="#E8A33D" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(11,-8)"/>
+            <text x="440" y="272" class="hub-t">WorkFlow HR</text>
+          </g>
+          <g class="int-node" data-cap="Posts approvals and shift swaps where your team already lives."><circle class="int-c" cx="780" cy="260" r="28"/><text class="int-l" x="780" y="265">S</text><circle class="int-dot dot-mint" cx="800" cy="242" r="4.5"/><text class="int-n" x="780" y="310">Slack</text></g>
+          <g class="int-node" data-cap="Payroll journals posted after every run — accounts mapped once, zero re-keying."><circle class="int-c" cx="680" cy="401" r="28"/><text class="int-l" x="680" y="406">QB</text><circle class="int-dot dot-gold" cx="700" cy="383" r="4.5"/><text class="int-n" x="680" y="451">QuickBooks</text></g>
+          <g class="int-node" data-cap="Two-way sync of timesheets, leave and org changes into your finance stack."><circle class="int-c" cx="440" cy="460" r="28"/><text class="int-l" x="440" y="465">X</text><circle class="int-dot dot-gold" cx="460" cy="442" r="4.5"/><text class="int-n" x="440" y="510">Xero</text></g>
+          <g class="int-node" data-cap="Provision accounts and shared calendars straight from HR records."><circle class="int-c" cx="200" cy="401" r="28"/><text class="int-l" x="200" y="406">G</text><circle class="int-dot dot-blue" cx="220" cy="383" r="4.5"/><text class="int-n" x="200" y="451">Google Workspace</text></g>
+          <g class="int-node" data-cap="SAML SSO and SCIM provisioning — joiners, movers and leavers in one flow."><circle class="int-c" cx="100" cy="260" r="28"/><text class="int-l" x="100" y="265">O</text><circle class="int-dot dot-blue" cx="120" cy="242" r="4.5"/><text class="int-n" x="100" y="310">Okta SSO</text></g>
+          <g class="int-node" data-cap="Trigger 5,000+ apps from HR events — onboarding, offboarding, everything between."><circle class="int-c" cx="200" cy="119" r="28"/><text class="int-l" x="200" y="124">Z</text><circle class="int-dot dot-ink" cx="220" cy="101" r="4.5"/><text class="int-n" x="200" y="169">Zapier</text></g>
+          <g class="int-node" data-cap="Shift alerts and punch reminders in the channels people actually read."><circle class="int-c" cx="440" cy="60" r="28"/><text class="int-l" x="440" y="65">T</text><circle class="int-dot dot-mint" cx="460" cy="42" r="4.5"/><text class="int-n" x="440" y="110">Microsoft Teams</text></g>
+          <g class="int-node" data-cap="ZKTeco and biometric readers push clock-ins to timesheets in real time."><circle class="int-c" cx="680" cy="119" r="28"/><text class="int-l" x="680" y="124">B</text><circle class="int-dot dot-ink" cx="700" cy="101" r="4.5"/><text class="int-n" x="680" y="169">Biometric devices</text></g>
+        </svg>
+        <p id="intCaption">Hover a tool to see how it connects — everything stays in sync, both ways.</p>
+      </div>
+    </div>
+
+    <!-- Mobile fallback -->
+    <div class="int-pills d-md-none reveal">
+      <div class="int-pill"><span class="ip-mono">S</span>Slack</div>
+      <div class="int-pill"><span class="ip-mono">T</span>Microsoft Teams</div>
+      <div class="int-pill"><span class="ip-mono">QB</span>QuickBooks</div>
+      <div class="int-pill"><span class="ip-mono">X</span>Xero</div>
+      <div class="int-pill"><span class="ip-mono">G</span>Google Workspace</div>
+      <div class="int-pill"><span class="ip-mono">O</span>Okta SSO</div>
+      <div class="int-pill"><span class="ip-mono">Z</span>Zapier</div>
+      <div class="int-pill"><span class="ip-mono">B</span>Biometric readers</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="sec hairline-top" id="proof">
+  <div class="container">
+    <div class="mb-5 reveal">
+      <span class="kicker"><span class="k-idx">05</span> Proof</span>
+      <h2>Numbers first, adjectives second</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-7 reveal">
+        <div class="t-feat">
+          <div class="qmark" aria-hidden="true">“</div>
+          <p class="t-quote">We closed our first payroll run in under an hour — across three countries. Before WorkFlow HR, that was a two-day, three-spreadsheet ritual with a prayer at the end of it.</p>
+          <div class="t-person">
+            <span class="ava b">DM</span>
+            <div><b>Daniel Mercer</b><span>Chief Operating Officer</span></div>
+            <div class="t-co">ATLAS FREIGHT</div>
+          </div>
+          <div class="t-results">
+            <div><b>−94%</b><span>payroll processing time</span></div>
+            <div><b>3 → 1</b><span>countries, one system of record</span></div>
+            <div><b>0</b><span>missed filings in 18 months</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 d-flex flex-column gap-4">
+        <div class="t-card reveal" style="--d:.1s">
+          <p class="t-quote">“Adoption was the surprise. Our warehouse teams clock in on their phones with GPS — no training sessions, no excuses, no paper timesheets.”</p>
+          <div class="t-person">
+            <span class="ava g">PR</span>
+            <div><b>Priya Raghavan</b><span>HR Director</span></div>
+            <div class="t-co">BREWLINE</div>
+          </div>
+          <span class="t-metric"><i class="bi bi-graph-up-arrow"></i> 98% ON-TIME CLOCK-IN RATE</span>
+        </div>
+        <div class="t-card reveal" style="--d:.18s">
+          <p class="t-quote">“The audit log alone paid for the subscription. Our year-end compliance review went from a two-week panic to a two-day formality.”</p>
+          <div class="t-person">
+            <span class="ava m">TH</span>
+            <div><b>Tomás Herrera</b><span>Chief Executive Officer</span></div>
+            <div class="t-co">MERIDIAN HEALTH</div>
+          </div>
+          <span class="t-metric"><i class="bi bi-shield-check"></i> 6 WEEKS → 2 DAYS AUDIT PREP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="sec hairline-top" id="pricing" style="background:#fff">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="kicker justify-content-center"><span class="k-idx">06</span> Pricing</span>
+      <h2>Per employee. No surprises.</h2>
+      <div class="mt-4">
+        <div class="bill-toggle" role="group" aria-label="Billing period">
+          <button type="button" class="bt-btn active" data-bill="monthly">Monthly</button>
+          <button type="button" class="bt-btn" data-bill="annual">Annual <span class="bt-save">SAVE 20%</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-4 reveal">
+        <div class="p-card">
+          <h3>Starter</h3>
+          <p class="p-desc">For teams up to 40 getting off spreadsheets and shared inboxes.</p>
+          <div class="price-wrap"><span class="price-cur">$</span><span class="price-num" data-m="5" data-a="4">5</span><span class="text-muted" style="font-size:.9rem"> /employee/mo</span></div>
+          <div class="bill-note">billed monthly</div>
+          <ul class="p-feats">
+            <li><i class="bi bi-check-circle-fill"></i> Time &amp; attendance — web and mobile</li>
+            <li><i class="bi bi-check-circle-fill"></i> Leave &amp; time-off management</li>
+            <li><i class="bi bi-check-circle-fill"></i> Employee directory &amp; documents</li>
+            <li><i class="bi bi-check-circle-fill"></i> Standard reports &amp; exports</li>
+            <li><i class="bi bi-check-circle-fill"></i> Email support</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost trial-link">Start free trial <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal" style="--d:.1s">
+        <div class="p-card dark">
+          <span class="p-badge">MOST POPULAR</span>
+          <h3>Professional</h3>
+          <p class="p-desc">For growing companies that run payroll in-house and can't afford mistakes.</p>
+          <div class="price-wrap"><span class="price-cur">$</span><span class="price-num" data-m="10" data-a="8">10</span><span class="text-secondary" style="font-size:.9rem"> /employee/mo</span></div>
+          <div class="bill-note" style="color:rgba(247,245,240,.5)">billed monthly</div>
+          <ul class="p-feats">
+            <li><i class="bi bi-check-circle-fill"></i> Everything in Starter, plus:</li>
+            <li><i class="bi bi-check-circle-fill"></i> Full payroll automation &amp; tax filings</li>
+            <li><i class="bi bi-check-circle-fill"></i> Biometric &amp; GPS clock-ins</li>
+            <li><i class="bi bi-check-circle-fill"></i> Performance reviews &amp; goals</li>
+            <li><i class="bi bi-check-circle-fill"></i> 40+ integrations, open API</li>
+            <li><i class="bi bi-check-circle-fill"></i> Priority support</li>
+          </ul>
+          <a href="#contact" class="btn btn-gold trial-link">Start free trial <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal" style="--d:.2s">
+        <div class="p-card">
+          <h3>Enterprise</h3>
+          <p class="p-desc">For multi-entity, multi-country operations with real compliance weight.</p>
+          <div class="price-wrap" style="font-family:'Sora';font-weight:800;font-size:2.4rem">Custom</div>
+          <div class="bill-note">volume &amp; entity based</div>
+          <ul class="p-feats">
+            <li><i class="bi bi-check-circle-fill"></i> Everything in Professional, plus:</li>
+            <li><i class="bi bi-check-circle-fill"></i> Multi-entity payroll &amp; consolidation</li>
+            <li><i class="bi bi-check-circle-fill"></i> SSO / SCIM &amp; advanced audit suite</li>
+            <li><i class="bi bi-check-circle-fill"></i> Dedicated success manager</li>
+            <li><i class="bi bi-check-circle-fill"></i> 99.99% uptime SLA &amp; custom onboarding</li>
+          </ul>
+          <button class="btn btn-brand" data-bs-toggle="modal" data-bs-target="#modalDemo">Talk to sales <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+    <p class="p-foot">EVERY PLAN STARTS WITH A 14-DAY TRIAL · NO CREDIT CARD · CANCEL ANYTIME · PRICES PER ACTIVE EMPLOYEE</p>
+  </div>
+</section>
+
+<!-- ================= RESOURCES ================= -->
+<section class="sec hairline-top" id="resources" style="background:#fff">
+  <div class="container">
+    <div class="row align-items-end g-4 mb-5">
+      <div class="col-lg-8 reveal">
+        <span class="kicker"><span class="k-idx">07</span> Resources</span>
+        <h2>Field notes for people teams</h2>
+      </div>
+      <div class="col-lg-4 text-lg-end reveal" style="--d:.1s">
+        <span class="b-meta">NEW GUIDES EVERY OTHER TUESDAY</span>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-7 reveal">
+        <article class="blog-feat" data-article="a1" tabindex="0" role="button" aria-label="Read: The 2026 Guide to Payroll Compliance">
+          <div class="blog-cover">
+            <svg viewBox="0 0 400 170" aria-hidden="true">
+              <g fill="rgba(247,245,240,.14)">
+                <rect x="30" y="110" width="26" height="40" rx="4"/><rect x="70" y="96" width="26" height="54" rx="4"/><rect x="110" y="118" width="26" height="32" rx="4"/><rect x="150" y="84" width="26" height="66" rx="4"/><rect x="190" y="64" width="26" height="86" rx="4"/><rect x="230" y="74" width="26" height="76" rx="4"/><rect x="270" y="46" width="26" height="104" rx="4"/><rect x="310" y="58" width="26" height="92" rx="4"/><rect x="350" y="30" width="26" height="120" rx="4"/>
+              </g>
+              <rect x="230" y="74" width="26" height="76" rx="4" fill="#0B2FC7"/>
+              <rect x="350" y="30" width="26" height="120" rx="4" fill="#E8A33D"/>
+              <path d="M43 104 C90 90 130 74 163 56 C210 32 260 40 283 30 C310 18 340 26 363 14" fill="none" stroke="#F7F5F0" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 6"/>
+              <g font-family="IBM Plex Mono" font-size="9" fill="rgba(247,245,240,.5)"><text x="30" y="164">FY24</text><text x="340" y="164">FY26</text></g>
+            </svg>
+          </div>
+          <div class="blog-body">
+            <div class="d-flex justify-content-between flex-wrap gap-2"><span class="b-tag">PAYROLL COMPLIANCE · GUIDE</span><span class="b-meta">9 MIN READ · UPDATED MAR 2026</span></div>
+            <h3>The 2026 Guide to Payroll Compliance in a Remote-First World</h3>
+            <p>Multi-state and cross-border hiring turned payroll into a legal maze. Here's the three-layer framework compliance teams actually use — and the deadlines that trip everyone up.</p>
+            <span class="read-link">Read the guide <i class="bi bi-arrow-right"></i></span>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-5 d-flex flex-column gap-4">
+        <article class="blog-sm reveal" style="--d:.1s" data-article="a2" tabindex="0" role="button" aria-label="Read: How to Reduce Employee Turnover">
+          <div class="bc-mini" style="background:var(--paper)">
+            <svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="24" fill="none" stroke="#E5E2D9" stroke-width="9"/><circle cx="35" cy="35" r="24" fill="none" stroke="#1FA97A" stroke-width="9" stroke-dasharray="106 151" transform="rotate(-90 35 35)" stroke-linecap="round"/><text x="35" y="40" text-anchor="middle" font-family="Sora" font-weight="700" font-size="13" fill="#0D1023">70%</text></svg>
+          </div>
+          <div class="blog-body">
+            <div class="d-flex justify-content-between flex-wrap gap-1"><span class="b-tag">PEOPLE OPS</span><span class="b-meta">6 MIN · FEB 2026</span></div>
+            <h3>How to Reduce Employee Turnover with Data You Already Have</h3>
+            <span class="read-link">Read preview <i class="bi bi-arrow-right"></i></span>
+          </div>
+        </article>
+        <article class="blog-sm reveal" style="--d:.18s" data-article="a3" tabindex="0" role="button" aria-label="Read: Attendance Policies That Scale">
+          <div class="bc-mini" style="background:var(--paper)">
+            <svg width="74" height="54" viewBox="0 0 74 54" aria-hidden="true"><path d="M4 46 L20 34 L34 40 L50 20 L70 8" fill="none" stroke="#0B2FC7" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="20" r="4" fill="#E8A33D"/><line x1="4" y1="50" x2="70" y2="50" stroke="#D9D5CA" stroke-width="2"/></svg>
+          </div>
+          <div class="blog-body">
+            <div class="d-flex justify-content-between flex-wrap gap-1"><span class="b-tag">GUIDES</span><span class="b-meta">7 MIN · JAN 2026</span></div>
+            <h3>Attendance Policies That Scale: A Practical Framework</h3>
+            <span class="read-link">Read preview <i class="bi bi-arrow-right"></i></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec hairline-top" id="faq">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4 reveal">
+        <span class="kicker"><span class="k-idx">08</span> FAQ</span>
+        <h2>Questions from buyers, answered straight</h2>
+        <p class="sec-lede">Still unsure? The chat bubble in the corner reaches a human on the sales team in under a minute, most hours of the day.</p>
+      </div>
+      <div class="col-lg-8 reveal" style="--d:.1s">
+        <div class="accordion faq-list" id="faqAcc">
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#fq1">How secure is employee data?</button></h3>
+            <div id="fq1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc"><div class="accordion-body">All data is encrypted with AES-256 at rest and TLS 1.3 in transit. We're SOC 2 Type II and ISO 27001 certified, run annual third-party penetration tests, and offer EU or US data residency. Access is role-based and every action — including your own admins' — is written to an immutable audit log.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#fq2">How long does implementation take?</button></h3>
+            <div id="fq2" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">The median customer goes live in 14 days. Importing your team takes about 10 minutes from a spreadsheet, and our connectors pull history from most existing HR and payroll tools. Professional and Enterprise plans include a dedicated onboarding specialist who runs a parallel payroll cycle with you before cutover.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#fq3">Does it support shift-based attendance?</button></h3>
+            <div id="fq3" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Yes — rotating rosters, overnight shifts, split shifts, overtime rules and minimum-rest rules are all first-class. Clock-ins come from biometric scanners, GPS-verified mobile apps or the web, and geo-fences flag punches outside approved sites automatically.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#fq4">Can we migrate from our current provider mid-year?</button></h3>
+            <div id="fq4" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Absolutely. Year-to-date figures, accrual balances and historical payslips are imported during onboarding, so filings stay continuous. Most teams run one parallel payroll cycle for peace of mind — we handle the reconciliation.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#fq5">How does pricing work as we grow?</button></h3>
+            <div id="fq5" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">You pay per active employee, prorated daily — add ten people mid-month and you're charged for ten people from their start date, not before. No minimum seat counts on Starter or Professional, and you can move between plans at any billing point.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#fq6">What support is included?</button></h3>
+            <div id="fq6" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Every plan gets 24/7 in-app support with a median first response under 15 minutes. Professional adds a priority queue with a 4-hour resolution target, and Enterprise includes a dedicated success manager plus a contractual 99.99% uptime SLA.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="sec" id="contact">
+  <div class="container">
+    <div class="cta-band grid-bg-dark ticked reveal">
+      <div class="position-relative">
+        <span class="kicker" style="color:var(--gold)"><span class="k-idx" style="color:var(--paper)">Last step</span> Free trial · No credit card</span>
+        <h2 class="mt-3">Ready to transform your HR processes? Start your free trial today.</h2>
+        <p style="color:var(--paper-dim);max-width:520px;margin-top:1rem">Fourteen days on the full Professional platform, with your real data, your real payroll — and our team on standby while you kick the tires.</p>
+        <form class="cta-form" id="ctaForm" novalidate>
+          <input type="email" class="form-control" id="ctaEmail" placeholder="Your work email — e.g. amara@yourcompany.com" aria-label="Work email" required>
+          <button type="submit" class="btn btn-gold">Start free trial <i class="bi bi-arrow-right"></i></button>
+        </form>
+        <div class="cta-err" id="ctaErr">That doesn't look like a valid work email — mind checking it?</div>
+        <div class="cta-done" id="ctaDone"><i class="bi bi-check-circle-fill"></i><b>You're in.</b> We've reserved your workspace — check your inbox to confirm and set your password.</div>
+        <div class="cta-alt">Prefer a walkthrough first? <button type="button" data-bs-toggle="modal" data-bs-target="#modalDemo">Book a 20-minute demo</button> with a product specialist.</div>
+        <div class="cta-fine">14 DAYS FREE · CANCEL ANYTIME · SET UP IN AN AFTERNOON</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4 col-md-6 f-brand">
+        <a class="brandmark" href="#home" style="color:var(--paper)">
+          <svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#0B2FC7"/><path d="M7 17h5l3-7 5 14 3-7h4" stroke="#F7F5F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          WorkFlow&nbsp;HR
+        </a>
+        <p>The cloud HRMS for payroll automation, time &amp; attendance, leave and performance — one employee record, zero re-keying, compliance by default.</p>
+        <div class="soc">
+          <a href="#home" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#home" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+          <a href="#home" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="#home" aria-label="GitHub"><i class="bi bi-github"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2 col-md-3">
+        <h6>Product</h6>
+        <ul class="f-links">
+          <li><a href="#features">Features</a></li>
+          <li><button data-jump-tab="pay">Payroll automation</button></li>
+          <li><button data-jump-tab="att">Time &amp; attendance</button></li>
+          <li><a href="#ecosystem">Integrations</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2 col-md-3">
+        <h6>Company</h6>
+        <ul class="f-links">
+          <li><button data-info="about">About us</button></li>
+          <li><a href="#proof">Customers</a></li>
+          <li><a href="mailto:careers@workflowhr.com">Careers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2 col-md-3">
+        <h6>Resources</h6>
+        <ul class="f-links">
+          <li><a href="#resources">Blog &amp; guides</a></li>
+          <li><a href="#roi">ROI calculator</a></li>
+          <li><a href="#faq">Help &amp; FAQ</a></li>
+          <li><button data-info="security">Security</button></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2 col-md-3">
+        <h6>Get in touch</h6>
+        <ul class="f-links">
+          <li><a href="mailto:hello@workflowhr.com">hello@workflowhr.com</a></li>
+          <li><a href="tel:+442071234500">+44 20 7123 4500</a></li>
+          <li><span style="color:rgba(247,245,240,.55);font-size:.9rem">40 Threadneedle Row,<br>London EC2R, UK</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 WORKFLOW HR LTD · COMPANY NO. 11234890 · VAT GB 318 4471 02</span>
+      <span class="status-dot"><i></i> ALL SYSTEMS OPERATIONAL</span>
+      <span>
+        <button data-info="privacy" style="background:none;border:none;color:inherit;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer">PRIVACY</button> ·
+        <button data-info="terms" style="background:none;border:none;color:inherit;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer">TERMS</button> ·
+        <button data-info="dpa" style="background:none;border:none;color:inherit;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer">DPA</button>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= CHAT WIDGET ================= -->
+<button class="chat-btn" id="chatBtn" aria-label="Chat with sales"><i class="bi bi-chat-dots"></i><span class="cb-dot"></span></button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat with sales">
+  <div class="chat-head">
+    <span class="chat-ava">M</span>
+    <div><b>Maya · Sales</b><span>TYPICALLY REPLIES IN MINUTES</span></div>
+    <button id="chatClose" aria-label="Close chat"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <div class="chat-chips">
+    <button class="chat-chip" data-q="What does it cost?">What does it cost?</button>
+    <button class="chat-chip" data-q="Is our data secure?">Is our data secure?</button>
+    <button class="chat-chip" data-q="I'd like to book a demo">Book a demo</button>
+  </div>
+  <div class="chat-in">
+    <input type="text" id="chatInput" placeholder="Ask about pricing, security, anything…" aria-label="Chat message">
+    <button id="chatSend" aria-label="Send message"><i class="bi bi-send"></i></button>
+  </div>
+</div>
+
+<!-- ================= MODALS ================= -->
+<!-- Login -->
+<div class="modal fade" id="modalLogin" tabindex="-1" aria-hidden="true" aria-labelledby="loginTitle">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:18px;border:1px solid var(--line)">
+      <div class="modal-header border-0 pb-0"><h5 class="modal-title" id="loginTitle" style="font-family:'Sora';font-weight:700">Welcome back</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body p-4">
+        <form id="loginForm" novalidate>
+          <div class="mb-3"><label class="form-label fw-semibold" for="logEmail">Work email</label><input type="email" class="form-control" id="logEmail" placeholder="you@company.com" required></div>
+          <div class="mb-3"><label class="form-label fw-semibold" for="logPass">Password</label><input type="password" class="form-control" id="logPass" placeholder="••••••••" required></div>
+          <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="logRemember" checked><label class="form-check-label" for="logRemember">Keep me signed in</label></div>
+          <button type="submit" class="btn btn-brand w-100 justify-content-center" id="loginBtn">Sign in <i class="bi bi-box-arrow-in-right"></i></button>
+          <div class="text-center mt-3" style="font:400 .72rem 'IBM Plex Mono',monospace;color:#9A9FB2">DEMO BUILD — ANY CREDENTIALS OPEN THE SANDBOX</div>
+        </form>
+        <div id="loginDone" style="display:none" class="text-center py-4">
+          <i class="bi bi-check-circle-fill" style="font-size:2.2rem;color:var(--mint)"></i>
+          <h6 class="mt-3" style="font-family:'Sora';font-weight:700">Signed in</h6>
+          <p class="text-muted mb-0" style="font-size:.9rem">This is where your workspace would load. In the live product, you'd land on the same dashboard shown above.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Book a demo -->
+<div class="modal fade" id="modalDemo" tabindex="-1" aria-hidden="true" aria-labelledby="demoTitle">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" style="border-radius:18px;border:1px solid var(--line)">
+      <div class="modal-header border-0 pb-0"><h5 class="modal-title" id="demoTitle" style="font-family:'Sora';font-weight:700">Book a 20-minute demo</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body p-4">
+        <form id="demoForm" class="row g-3" novalidate>
+          <div class="col-md-6"><label class="form-label fw-semibold" for="dName">Full name</label><input type="text" class="form-control" id="dName" placeholder="Amara Okafor" required></div>
+          <div class="col-md-6"><label class="form-label fw-semibold" for="dEmail">Work email</label><input type="email" class="form-control" id="dEmail" placeholder="amara@company.com" required></div>
+          <div class="col-md-6"><label class="form-label fw-semibold" for="dCompany">Company</label><input type="text" class="form-control" id="dCompany" placeholder="Company Ltd." required></div>
+          <div class="col-md-6"><label class="form-label fw-semibold" for="dSize">Company size</label>
+            <select class="form-select" id="dSize"><option>1–50 employees</option><option selected>51–200 employees</option><option>201–1,000 employees</option><option>1,000+ employees</option></select>
+          </div>
+          <div class="col-12"><label class="form-label fw-semibold" for="dMsg">What should we focus on?</label><textarea class="form-control" id="dMsg" rows="3" placeholder="e.g. Multi-country payroll, biometric attendance at our warehouses, migrating mid-year…"></textarea></div>
+          <div class="col-12 d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <span style="font:400 .7rem 'IBM Plex Mono',monospace;color:#9A9FB2">DEMO FORM — NOTHING IS SENT</span>
+            <button type="submit" class="btn btn-brand">Request demo <i class="bi bi-calendar-check"></i></button>
+          </div>
+        </form>
+        <div id="demoDone" style="display:none" class="text-center py-4">
+          <i class="bi bi-check-circle-fill" style="font-size:2.4rem;color:var(--mint)"></i>
+          <h6 class="mt-3" style="font-family:'Sora';font-weight:700;font-size:1.15rem" id="demoDoneName">Thanks — request received</h6>
+          <p class="text-muted mb-0" style="font-size:.92rem">A product specialist will confirm a slot within one business day. We'll tailor the session to whatever you told us to focus on.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Video tour -->
+<div class="modal fade" id="modalVideo" tabindex="-1" aria-hidden="true" aria-labelledby="videoTitle">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" style="border-radius:18px;border:1px solid var(--line);background:var(--ink)">
+      <div class="modal-header border-0"><h5 class="modal-title" id="videoTitle" style="font-family:'Sora';font-weight:700;color:var(--paper)">WorkFlow HR in 40 seconds</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body p-3 pt-0">
+        <div class="v-player" id="vPlayer">
+          <div class="v-slide active">
+            <span class="v-idx">01 / 04 — SETUP</span>
+            <h4>Import your people in minutes</h4>
+            <p>Spreadsheet upload or connector sync. Org chart, contracts and balances arrive structured — not as 14 columns of guesswork.</p>
+            <div class="vg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><div class="vg-line"></div></div>
+          </div>
+          <div class="v-slide">
+            <span class="v-idx">02 / 04 — ATTENDANCE</span>
+            <h4>Clock-ins from anywhere</h4>
+            <p>Biometric readers, GPS-verified mobile punches and web kiosks — all matched to shifts and flagged when something's off.</p>
+            <div class="vg" aria-hidden="true"><i class="bi bi-fingerprint" style="display:flex;align-items:center;justify-content:center"></i><i class="bi bi-phone" style="display:flex;align-items:center;justify-content:center;animation-delay:.2s"></i><i class="bi bi-laptop" style="display:flex;align-items:center;justify-content:center;animation-delay:.4s"></i><div class="vg-line"></div></div>
+          </div>
+          <div class="v-slide">
+            <span class="v-idx">03 / 04 — PAYROLL</span>
+            <h4>Payroll runs itself</h4>
+            <p>Approved timesheets become gross-to-net automatically. Taxes calculated, filings queued, payslips published — you review, you approve, you're done.</p>
+            <div class="mt-4" aria-hidden="true"><span class="vg-check"><i class="bi bi-check2"></i>TAXES FILED</span><span class="vg-check"><i class="bi bi-check2"></i>248 PAYSLIPS</span></div>
+          </div>
+          <div class="v-slide">
+            <span class="v-idx">04 / 04 — PEOPLE</span>
+            <h4>Everyone gets a home</h4>
+            <p>Self-service for balances, documents and shift swaps. HR stops being a ticket queue and starts being a team again.</p>
+            <div class="vg" aria-hidden="true"><i class="bi bi-star" style="display:flex;align-items:center;justify-content:center"></i><i class="bi bi-heart" style="display:flex;align-items:center;justify-content:center;animation-delay:.2s"></i><i class="bi bi-emoji-smile" style="display:flex;align-items:center;justify-content:center;animation-delay:.4s"></i><div class="vg-line"></div></div>
+          </div>
+          <div class="v-poster" id="vPoster">
+            <button class="v-play" id="vPlay" aria-label="Play tour"><i class="bi bi-play-fill"></i></button>
+            <span>40-SECOND PRODUCT TOUR · NO SOUND NEEDED</span>
+          </div>
+          <div class="v-bar">
+            <button id="vToggle" aria-label="Play or pause"><i class="bi bi-play-fill" id="vToggleIc"></i></button>
+            <div class="v-track" id="vTrack"><i id="vProg"></i></div>
+            <div class="v-dots" id="vDots"><b class="on"></b><b></b><b></b><b></b></div>
+            <span class="v-time" id="vTime">0:00 / 0:40</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Article preview -->
+<div class="modal fade" id="modalArticle" tabindex="-1" aria-hidden="true" aria-labelledby="artTitle">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+    <div class="modal-content" style="border-radius:18px;border:1px solid var(--line)">
+      <div class="modal-header border-0 pb-2"><span class="b-tag" id="artTag"></span><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body px-4 pb-4">
+        <h4 id="artTitle" style="font-weight:700"></h4>
+        <div class="b-meta mb-3" id="artMeta"></div>
+        <p style="font-weight:600;color:var(--ink)" id="artDek"></p>
+        <div id="artBody"></div>
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-4 pt-3" style="border-top:1px solid var(--line)">
+          <span style="font:400 .72rem 'IBM Plex Mono',monospace;color:#9A9FB2">FULL GUIDE AVAILABLE ON REQUEST</span>
+          <button class="btn btn-brand" id="artCta">Get the full guide <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Generic info modal -->
+<div class="modal fade" id="modalInfo" tabindex="-1" aria-hidden="true" aria-labelledby="infoTitle">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:18px;border:1px solid var(--line)">
+      <div class="modal-header border-0 pb-0"><h5 class="modal-title" id="infoTitle" style="font-family:'Sora';font-weight:700"></h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body p-4" id="infoBody" style="font-size:.95rem;color:#4A4F66"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function(){
+"use strict";
+const $=(s,c=document)=>c.querySelector(s);
+const $$=(s,c=document)=>[...c.querySelectorAll(s)];
+
+/* ---------- Toasts ---------- */
+function toast(msg,icon='check2-circle'){
+  const el=document.createElement('div');el.className='toastx';
+  el.innerHTML=`<i class="bi bi-${icon}"></i><span>${msg}</span>`;
+  $('#toastWrap').appendChild(el);
+  requestAnimationFrame(()=>el.classList.add('show'));
+  setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),350)},3800);
+}
+
+/* ---------- Navbar ---------- */
+const nav=$('#navMain');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>14),{passive:true});
+nav.classList.toggle('scrolled',scrollY>14);
+// close mobile menu on link click
+const collapseEl=$('#navCollapse');
+ $$('#navCollapse a, #navCollapse button').forEach(el=>el.addEventListener('click',()=>{
+  if(collapseEl.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(collapseEl).hide();
+}));
+
+/* ---------- Scroll reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+}),{threshold:.14});
+ $$('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- Hero mock: chart draw + live feed + micro interactions ---------- */
+setTimeout(()=>$('#heroMock').classList.add('on'),350);
+
+const feedEl=$('#liveFeed');
+const pool=[
+  ['09:42','A. Okafor clocked in — Lagos HQ','var(--mint)'],
+  ['09:39','Biometric sync complete — 4 devices','var(--brand)'],
+  ['09:31','M. Chen requested leave — Mar 18–19','var(--gold)'],
+  ['09:24','Shift swap approved — Warehouse B','var(--mint)'],
+  ['09:15','Payroll run #114 moved to approvals','var(--gold)'],
+  ['09:02','New hire signed — Design, Berlin','var(--brand)'],
+  ['08:48','Overtime alert — Support, Saturday','var(--gold)'],
+  ['08:30','Payslips published — February','var(--mint)']
+];
+let feedIdx=0;
+function pushFeed(){
+  const [t,txt,c]=pool[feedIdx%pool.length];feedIdx++;
+  const li=document.createElement('li');li.className='fnew';
+  li.innerHTML=`<span class="fdot" style="--c:${c}"></span><span class="f-t">${t}</span> ${txt}`;
+  feedEl.prepend(li);
+  while(feedEl.children.length>4) feedEl.lastElementChild.remove();
+}
+pushFeed();pushFeed();pushFeed();
+setInterval(()=>{if(!document.hidden)pushFeed()},3400);
+
+ $('#mockRun').addEventListener('click',()=>toast('Interactive demo — book a walkthrough to run payroll on your own data.','camera-video'));
+ $('#mockBell').addEventListener('click',()=>toast('3 notifications: 2 approvals waiting, payroll auto-submits in 2 days.','bell'));
+ $$('.m-leave .mini-approve').forEach(btn=>btn.addEventListener('click',()=>{
+  if(btn.classList.contains('done'))return;
+  btn.classList.add('done');btn.innerHTML='<i class="bi bi-check2"></i> Approved';
+  toast('Leave approved — team calendar updated.','calendar2-check');
+}));
+
+/* ---------- Feature tabs (auto-rotate + manual) ---------- */
+const ftabs=$$('.f-tab'), fpanels=$$('.f-panel'), panelUrl=$('#panelUrl');
+const urls={att:'app.workflowhr.com/attendance',pay:'app.workflowhr.com/payroll',leave:'app.workflowhr.com/time-off',self:'app.workflowhr.com/me'};
+let fIdx=0,fHold=false,fInView=true,holdTimer=null;
+const progBars=ftabs.map(t=>t.querySelector('.f-prog i'));
+function setTab(i,manual=false){
+  fIdx=i;
+  ftabs.forEach((t,k)=>{t.classList.toggle('active',k===i);t.setAttribute('aria-selected',k===i);});
+  fpanels.forEach((p,k)=>p.classList.toggle('active',k===i));
+  panelUrl.innerHTML=`<i class="bi bi-lock-fill"></i> ${urls[Object.keys(urls)[i]]}`;
+  if(manual){fHold=true;clearTimeout(holdTimer);holdTimer=setTimeout(()=>fHold=false,16000);}
+  progBars.forEach((b,k)=>{
+    b.style.transition='none';b.style.width='0';
+    if(k===i&&!fHold){void b.offsetWidth;b.style.transition='width 6s linear';b.style.width='100%';}
+  });
+}
+ftabs.forEach((t,i)=>t.addEventListener('click',()=>setTab(i,true)));
+new IntersectionObserver(es=>es.forEach(e=>fInView=e.isIntersecting),{threshold:.2}).observe($('#features'));
+setInterval(()=>{if(!fHold&&fInView&&!document.hidden)setTab((fIdx+1)%ftabs.length)},6000);
+setTab(0);
+
+/* footer shortcuts that jump to a specific module */
+ $$('[data-jump-tab]').forEach(b=>b.addEventListener('click',()=>{
+  const map={att:0,pay:1};
+  if(map[b.dataset.jumpTab]!==undefined)setTab(map[b.dataset.jumpTab],true);
+  location.hash='#features';
+}));
+
+/* ---------- Panel micro-interactions ---------- */
+ $('#submitRun').addEventListener('click',function(){
+  if(this.dataset.busy)return;this.dataset.busy='1';
+  const orig=this.innerHTML;this.innerHTML='<span class="spinner-border spinner-border-sm"></span> Submitting…';
+  setTimeout(()=>{this.innerHTML='<i class="bi bi-check2-circle"></i> Run submitted — awaiting 2 approvals';toast('Payroll run #114 submitted for approval.','cash-coin');
+    setTimeout(()=>{this.innerHTML=orig;delete this.dataset.busy;},4000);},1200);
+});
+ $('#geoAlert').addEventListener('click',()=>toast('Geo-fence alerts: K. Adeyemi checked in 400m outside site — photo attached.','geo-alt'));
+
+/* leave calendar build — March 2026 starts on a Sunday */
+(function(){
+  const cal=$('#leaveCal');
+  const wk=['S','M','T','W','T','F','S'];
+  cal.innerHTML=wk.map(d=>`<span class="cw">${d}</span>`).join('');
+  const vac=[5,6],rem=[12,13],pend=[18,19];
+  for(let d=1;d<=31;d++){
+    const cls=['cd'];
+    if(d%7===1||d%7===0)cls.push('we');
+    if(vac.includes(d))cls.push('vac');
+    if(rem.includes(d))cls.push('rem');
+    if(pend.includes(d))cls.push('pend');
+    cal.insertAdjacentHTML('beforeend',`<span class="${cls.join(' ')}">${d}</span>`);
+  }
+})();
+ $$('.req-a').forEach(b=>b.addEventListener('click',()=>{
+  if(b.classList.contains('done'))return;
+  b.classList.add('done');b.innerHTML='<i class="bi bi-check2"></i>';
+  b.closest('.req-row').classList.add('gone');
+  toast('Request approved — balances and calendars updated.','calendar2-check');
+}));
+ $$('.req-d').forEach(b=>b.addEventListener('click',()=>{
+  b.closest('.req-row').classList.add('gone');
+  toast('Request declined — the requester has been notified.','x-circle');
+}));
+
+/* self-service checklist + real payslip download */
+const checks=$$('.self-check input'),selfDone=$('#selfDone');
+checks.forEach(c=>c.addEventListener('change',()=>{
+  if(checks.every(c=>c.checked)){selfDone.style.display='block';toast('Onboarding complete — nice work.','emoji-smile');}
+  else selfDone.style.display='none';
+}));
+ $('#slipDl').addEventListener('click',()=>{
+  const txt=['WORKFLOW HR — DEMO PAYSLIP','=============================','Employee:   Marta Nowak','Period:     February 2026','Gross:      $3,890.00','Deductions: -$675.20','Net pay:    $3,214.80','','This is a sample document generated by the demo page.'].join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));
+  a.download='WorkFlowHR_Payslip_Feb2026.txt';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast('Demo payslip downloaded.','download');
+});
+
+/* ---------- Animated counters ---------- */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const el=e.target,target=parseFloat(el.dataset.count),dec=(el.dataset.count.split('.')[1]||'').length;
+  const t0=performance.now(),dur=1800;
+  (function tick(t){
+    const p=Math.min((t-t0)/dur,1),ease=1-Math.pow(1-p,3);
+    el.textContent=(target*ease).toFixed(dec);
+    if(p<1)requestAnimationFrame(tick);
+  })(t0);
+}),{threshold:.5});
+ $$('.count').forEach(el=>cio.observe(el));
+
+/* ---------- Stats marquee ---------- */
+const mqItems=['SOC 2 TYPE II CERTIFIED','ISO 27001','GDPR & PDPL READY','99.99% UPTIME SLA','AES-256 ENCRYPTION AT REST','ROLE-BASED ACCESS','24/7 HUMAN SUPPORT'];
+const half=mqItems.map(t=>`<span>${t}</span><span class="tick-sep"></span>`).join('');
+ $('#mqTrack').innerHTML=half+half;
+
+/* ---------- ROI calculator ---------- */
+const rE=$('#roiEmp'),rH=$('#roiHrs'),rC=$('#roiCost');
+const fmt$=n=>'$'+Math.round(n).toLocaleString('en-US');
+function paintRange(el){const p=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--p',p+'%');}
+function roiCalc(popIt=true){
+  const e=+rE.value,h=+rH.value,c=+rC.value;
+  const hours=e*h*12*.7,save=hours*c;
+  $('#roiEmpVal').textContent=e.toLocaleString()+' employees';
+  $('#roiHrsVal').textContent=h.toFixed(1)+' hrs / month';
+  $('#roiCostVal').textContent='$'+c+' / hr';
+  const s=$('#roiSave'),hh=$('#roiHours'),f=$('#roiFte');
+  s.textContent=fmt$(save);hh.textContent=Math.round(hours).toLocaleString();f.textContent=(hours/1800).toFixed(1);
+  if(popIt)[s,hh].forEach(el=>{el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');});
+  [rE,rH,rC].forEach(paintRange);
+}
+[rE,rH,rC].forEach(r=>r.addEventListener('input',()=>roiCalc()));
+roiCalc(false);
+ $('#roiCta').addEventListener('click',()=>{
+  $('#dMsg').value=`Please include a tailored ROI model for ~${(+rE.value).toLocaleString()} employees.`;
+  new bootstrap.Modal('#modalDemo').show();
+});
+
+/* ---------- Integrations: auto-cycle + hover ---------- */
+const intNodes=$$('.int-node'),intLinks=$$('.int-link'),intCap=$('#intCaption');
+let ci=0,intHold=false;
+function setInt(i,hold=false){
+  ci=i;
+  intNodes.forEach((n,k)=>n.classList.toggle('hot',k===i));
+  intLinks.forEach((p,k)=>p.classList.toggle('hot',k===i));
+  intCap.style.opacity=0;
+  setTimeout(()=>{intCap.textContent=intNodes[i].dataset.cap;intCap.style.opacity=1;},180);
+}
+setInterval(()=>{if(!intHold&&!document.hidden)$('.int-diagram')&&$('.int-diagram').offsetParent!==null&&setInt((ci+1)%intNodes.length)},3200);
+intNodes.forEach((n,i)=>{
+  n.addEventListener('mouseenter',()=>{intHold=true;setInt(i);});
+  n.addEventListener('mouseleave',()=>{intHold=false;});
+  n.addEventListener('click',()=>setInt(i,true));
+});
+
+/* ---------- Pricing toggle ---------- */
+ $$('.bt-btn').forEach(b=>b.addEventListener('click',()=>{
+  if(b.classList.contains('active'))return;
+  $$('.bt-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  const annual=b.dataset.bill==='annual';
+  $$('.price-num').forEach(el=>{
+    el.classList.add('swap');
+    setTimeout(()=>{el.textContent=annual?el.dataset.a:el.dataset.m;el.classList.remove('swap');},170);
+  });
+  $$('.bill-note').forEach(el=>{
+    if(el.textContent.includes('entity'))return;
+    el.textContent=annual?'billed annually — save 20%':'billed monthly';
+  });
+}));
+/* trial CTAs scroll to signup and focus the email field */
+ $$('.trial-link, #heroTrial').forEach(a=>a.addEventListener('click',()=>{
+  setTimeout(()=>$('#ctaEmail')&&$('#ctaEmail').focus({preventScroll:true}),650);
+}));
+
+/* ---------- Final CTA form ---------- */
+ $('#ctaForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const em=$('#ctaEmail').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){$('#ctaErr').style.display='block';$('#ctaEmail').focus();return;}
+  $('#ctaErr').style.display='none';
+  $('#ctaForm').style.display='none';
+  $('#ctaDone').style.display='block';
+  toast('Workspace reserved — check your inbox to confirm.','envelope-check');
+});
+
+/* ---------- Login / Demo forms ---------- */
+ $('#loginForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const btn=$('#loginBtn');btn.innerHTML='<span class="spinner-border spinner-border-sm"></span> Signing in…';
+  setTimeout(()=>{
+    $('#loginForm').style.display='none';$('#loginDone').style.display='block';
+    btn.innerHTML='Sign in <i class="bi bi-box-arrow-in-right"></i>';
+  },900);
+});
+ $('#modalLogin').addEventListener('hidden.bs.modal',()=>{$('#loginForm').style.display='';$('#loginDone').style.display='none';});
+ $('#demoForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target;
+  if(!f.checkValidity()){f.classList.add('was-validated');return;}
+  const name=$('#dName').value.split(' ')[0]||'there';
+  $('#demoForm').style.display='none';
+  $('#demoDoneName').textContent=`Thanks, ${name} — request received`;
+  $('#demoDone').style.display='block';
+  toast('Demo request received — we\u2019ll confirm a slot shortly.','calendar-check');
+});
+ $('#modalDemo').addEventListener('hidden.bs.modal',()=>{
+  $('#demoForm').style.display='';$('#demoDone').style.display='none';$('#demoForm').classList.remove('was-validated');
+});
+
+/* ---------- Video tour player ---------- */
+const V={i:0,t:0,playing:false,raf:null,last:0,SLIDE:10,TOTAL:40};
+const vSlides=$$('.v-slide'),vProg=$('#vProg'),vTime=$('#vTime'),vDots=$$('#vDots b'),vPoster=$('#vPoster');
+const fmtT=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function showSlide(i){V.i=i;vSlides.forEach((s,k)=>s.classList.toggle('active',k===i));vDots.forEach((d,k)=>d.classList.toggle('on',k===i));}
+function vPaint(){vProg.style.width=(V.t/V.TOTAL*100)+'%';vTime.textContent=`${fmtT(V.t)} / ${fmtT(V.TOTAL)}`;}
+function vTick(ts){
+  if(!V.playing)return;
+  V.t+=(ts-V.last)/1000;V.last=ts;
+  if(V.t>=V.TOTAL){V.t=V.TOTAL;vSetPlaying(false);}
+  const i=Math.min(3,Math.floor(V.t/V.SLIDE));
+  if(i!==V.i)showSlide(i);
+  vPaint();
+  if(V.playing)V.raf=requestAnimationFrame(vTick);
+}
+function vSetPlaying(p){
+  V.playing=p;
+  $('#vToggleIc').className=p?'bi bi-pause-fill':'bi bi-play-fill';
+  vPoster.classList.toggle('hide',p||V.t>0);
+  if(p){V.last=performance.now();V.raf=requestAnimationFrame(vTick);}
+  else cancelAnimationFrame(V.raf);
+}
+ $('#vPlay').addEventListener('click',()=>vSetPlaying(true));
+ $('#vToggle').addEventListener('click',()=>vSetPlaying(!V.playing));
+vDots.forEach((d,i)=>d.addEventListener('click',()=>{showSlide(i);V.t=i*V.SLIDE;vPaint();}));
+ $('#vTrack').addEventListener('click',e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  V.t=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*V.TOTAL;
+  showSlide(Math.min(3,Math.floor(V.t/V.SLIDE)));vPaint();
+});
+const vModal=document.getElementById('modalVideo');
+vModal.addEventListener('hidden.bs.modal',()=>{vSetPlaying(false);V.t=0;showSlide(0);vPaint();});
+
+/* ---------- Articles ---------- */
+const articles={
+  a1:{tag:'PAYROLL COMPLIANCE · GUIDE',meta:'9 MIN READ · UPDATED MAR 2026',title:'The 2026 Guide to Payroll Compliance in a Remote-First World',
+    dek:'Multi-state and cross-border hiring turned payroll into a legal maze. Here\u2019s the framework compliance teams actually use.',
+    body:[`Remote work didn\u2019t just change where people sit — it changed where their employers owe taxes. The moment an employee works from a new state or country for long enough, that jurisdiction can claim payroll registration, withholding and reporting obligations. Most finance teams discover this in an audit letter; the good ones discover it in a dashboard.`,
+    `The framework that scales has three layers. Layer one is the entity: what legal employers you actually have, where. Layer two is location: for every active employee, the exact work jurisdiction and its current rules. Layer three is worker type: employee versus contractor, because misclassification penalties now outstrip most tax errors. Automate the tables, keep the layers separate, and compliance becomes a data problem instead of a memory test.`,
+    `Finally: audit-readiness is a habit, not a project. Regulators ask for the same things first — who approved what, when rates changed, how YTD figures reconcile. Systems that log everything by default turn a six-week scramble into a two-day export. The rest of the guide walks through the 2026 deadlines we\u2019re seeing most filing activity around, country by country.`]},
+  a2:{tag:'PEOPLE OPS',meta:'6 MIN READ · FEB 2026',title:'How to Reduce Employee Turnover with Data You Already Have',
+    dek:'Flight risk rarely announces itself. It shows up in attendance patterns, leave behavior and pay progression months before the resignation meeting.',
+    body:[`Most companies treat retention as an exit-interview problem — information arrives exactly when it\u2019s too late to use. But the signals are already in your HR systems: a spike in unplanned absences, unused leave piling up, a high performer whose pay has drifted below band, a manager whose team\u2019s overtime quietly doubled.`,
+    `You don\u2019t need a data science team to act on this. A weekly 20-minute review of three signals — attendance anomalies, leave hoarding, and pay-versus-band drift — catches the majority of preventable exits. The teams that do this well write one rule: no signal sits older than seven days without a human looking at it.`,
+    `The last mile is ownership. Retention fails when it lives only in HR. Give line managers a live view of their own team\u2019s signals instead of a quarterly PDF, and the conversation shifts from \u201Cwhy are they leaving\u201D to \u201Cwhat do we change this week.\u201D The full guide includes the review checklist and the three dashboard views to build first.`]},
+  a3:{tag:'GUIDES',meta:'7 MIN READ · JAN 2026',title:'Attendance Policies That Scale: A Practical Framework',
+    dek:'From twenty people on trust to two thousand on rotas — how to write attendance policy that survives contact with growth.',
+    body:[`Every company\u2019s first attendance policy is \u201Cbe reasonable,\u201D and it works beautifully until headcount passes roughly fifty. Then \u201Creasonable\u201D means forty different things, enforcement becomes mood-based, and the policy document starts contradicting itself in paragraph three.`,
+    `The framework we see work is a four-tier model. Core-hours teams get a simple presence baseline. Flexible teams get band rules with trust defaults. Shift-based teams get rosters, overtime and minimum-rest rules enforced by the system, not by supervisors\u2019 memory. Field teams get GPS verification with clear, published geo-fences. Each tier has its own rules, its own exceptions path, and — critically — its own transparency: people can always see which rules apply to them and why.`,
+    `The final principle is the hardest: enforcement should be automation, not policing. Late arrivals flag themselves, patterns surface in weekly summaries, and managers spend their energy on the exceptions that matter. The guide closes with policy templates for all four tiers and the rollout sequence that avoids the backlash.`]}
+};
+const artModal=new bootstrap.Modal('#modalArticle'),demoModalEl=document.getElementById('modalDemo');
+ $$('[data-article]').forEach(card=>{
+  card.addEventListener('click',()=>openArticle(card.dataset.article));
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openArticle(card.dataset.article);}});
+});
+function openArticle(id){
+  const a=articles[id];if(!a)return;
+  $('#artTag').textContent=a.tag;$('#artTitle').textContent=a.title;
+  $('#artMeta').textContent=a.meta;$('#artDek').textContent=a.dek;
+  $('#artBody').innerHTML=a.body.map(p=>`<p>${p}</p>`).join('');
+  $('#artCta').onclick=()=>{
+    artModal.hide();
+    $('#dMsg').value=`Please send the full guide: "${a.title}".`;
+    setTimeout(()=>new bootstrap.Modal(demoModalEl).show(),350);
+  };
+  artModal.show();
+}
+
+/* ---------- Info modal (about / security / legal) ---------- */
+const info={
+  about:{t:'About WorkFlow HR',b:'<p>WorkFlow HR was founded in 2019 by payroll engineers who were tired of watching good companies run million-dollar payrolls on spreadsheets. Today our cloud HRMS manages 380,000+ employees across 23 countries.</p><p>We\u2019re deliberately opinionated: one employee record, automation over configuration, and compliance handled by the system rather than by heroic memory. We\u2019re a fictional brand created for this demo page — but the product design above is what we\u2019d build.</p>'},
+  security:{t:'Security at WorkFlow HR',b:'<p><b>Encryption:</b> AES-256 at rest, TLS 1.3 in transit. <b>Certifications:</b> SOC 2 Type II, ISO 27001. <b>Residency:</b> EU or US data regions, selectable per workspace.</p><p><b>Access:</b> role-based permissions down to field level, SSO via Okta or any SAML provider, and an immutable audit log of every action. <b>Testing:</b> annual third-party penetration tests and a public vulnerability disclosure program.</p>'},
+  privacy:{t:'Privacy Policy — summary',b:'<p>We collect only what the product needs to run payroll and HR: employee records you enter, usage data to improve the service, and billing details. We never sell personal data, never run ads on it, and delete it within 30 days of account closure.</p><p>This is an original summary written for a demo page, not legal advice.</p>'},
+  terms:{t:'Terms of Service — summary',b:'<p>In plain language: you own your data, we keep it available and encrypted, you pay per active employee, and either party can end the agreement with 30 days\u2019 notice. Service levels, liability caps and jurisdiction details live in the full agreement.</p><p>Original sample text for this demo page.</p>'},
+  dpa:{t:'Data Processing Addendum',b:'<p>Our DPA covers processing on your behalf, sub-processor disclosures, international transfer mechanisms (SCCs where applicable), breach notification within 48 hours, and audit rights. It\u2019s available on request for any plan.</p>'}
+};
+ $$('[data-info]').forEach(b=>b.addEventListener('click',()=>{
+  const d=info[b.dataset.info];
+  $('#infoTitle').textContent=d.t;$('#infoBody').innerHTML=d.b;
+  new bootstrap.Modal('#modalInfo').show();
+}));
+
+/* ---------- Chat widget ---------- */
+const chatPanel=$('#chatPanel'),chatMsgs=$('#chatMsgs');
+let chatOpened=false;
+ $('#chatBtn').addEventListener('click',()=>{
+  chatPanel.classList.toggle('open');
+  if(chatPanel.classList.contains('open')&&!chatOpened){
+    chatOpened=true;
+    botSay('Hi! I\u2019m Maya from the WorkFlow HR team. Ask me about pricing, security, or implementation — or tap a shortcut below.');
+  }
+});
+ $('#chatClose').addEventListener('click',()=>chatPanel.classList.remove('open'));
+function addMsg(cls,html){
+  const d=document.createElement('div');d.className='cmsg '+cls;d.innerHTML=html;
+  chatMsgs.appendChild(d);chatMsgs.scrollTop=chatMsgs.scrollHeight;return d;
+}
+function botSay(html,act){
+  const t=document.createElement('div');t.className='cmsg bot typing';t.innerHTML='<i></i><i></i><i></i>';
+  chatMsgs.appendChild(t);chatMsgs.scrollTop=chatMsgs.scrollHeight;
+  setTimeout(()=>{
+    t.remove();
+    const m=addMsg('bot',html);
+    if(act){
+      const b=document.createElement('button');b.className='c-act';b.textContent=act.label;
+      b.addEventListener('click',()=>{act.go();chatPanel.classList.remove('open');});
+      m.appendChild(document.createElement('br'));m.appendChild(b);
+    }
+  },850+Math.random()*550);
+}
+function chatReply(q){
+  const s=q.toLowerCase();
+  if(/pric|cost|plan|how much/.test(s))
+    botSay('Starter is $4 per employee/month (annual billing), Professional is $8 and adds full payroll automation — most teams over 50 people pick Professional. Every plan starts with a 14-day free trial.',{label:'Jump to pricing \u2192',go:()=>location.hash='#pricing'});
+  else if(/secur|gdpr|soc|iso|encrypt|data/.test(s))
+    botSay('Security first: SOC 2 Type II, ISO 27001, AES-256 at rest, EU or US data residency, and role-based access with an immutable audit log.',{label:'Read the security FAQ \u2192',go:()=>location.hash='#faq'});
+  else if(/demo|book|call|talk|human|sales/.test(s)){
+    botSay('Happy to set that up — opening the booking form for you now\u2026');
+    setTimeout(()=>new bootstrap.Modal(demoModalEl).show(),1100);
+  }
+  else if(/trial|free|start/.test(s))
+    botSay('Every plan starts with a 14-day trial — no credit card. Importing your team from a spreadsheet takes about 10 minutes.',{label:'Start the trial \u2192',go:()=>{location.hash='#contact';setTimeout(()=>$('#ctaEmail').focus({preventScroll:true}),700);}});
+  else if(/integr|slack|quickbooks|xero|api|connect/.test(s))
+    botSay('We have 40+ native integrations — Slack, Teams, QuickBooks, Xero, Google Workspace, Okta and biometric readers — plus an open API and Zapier.',{label:'See the ecosystem \u2192',go:()=>location.hash='#ecosystem'});
+  else
+    botSay('Good question — that one\u2019s better for a human. Book a demo and a product specialist (also human) will walk you through it. Meanwhile I can cover pricing, security, or integrations.');
+}
+function sendChat(){
+  const inp=$('#chatInput'),v=inp.value.trim();
+  if(!v)return;
+  addMsg('me',v.replace(/</g,'&lt;'));inp.value='';
+  chatReply(v);
+}
+ $('#chatSend').addEventListener('click',sendChat);
+ $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+ $$('.chat-chip').forEach(c=>c.addEventListener('click',()=>{
+  addMsg('me',c.dataset.q);chatReply(c.dataset.q);
+}));
+
+/* ---------- Scroll Progress Bar ---------- */
+window.addEventListener('scroll', () => {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const scrolled = (winScroll / height) * 100;
+  const progressBar = document.getElementById("scroll-progress");
+  if(progressBar) progressBar.style.width = scrolled + "%";
+});
+
+/* ---------- Parallax Effect cho Hero Mockup ---------- */
+window.addEventListener('scroll', () => {
+  const heroMock = document.querySelector('.mock-frame');
+  if(heroMock) {
+    let scroll = window.scrollY;
+    // Chỉ chạy hiệu ứng khi ở phần đầu trang để tối ưu hiệu suất
+    if (scroll < window.innerHeight) {
+      heroMock.style.transform = `translateY(${scroll * 0.08}px)`;
+    }
+  }
+});
+
+/* smooth-scroll focus from hero trial (href fallback already handles scroll) */
+})();
+</script>
+</body>
+</html>
